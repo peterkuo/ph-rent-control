@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-region="PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Philippines Rent Control Act (RA 9653) &amp; NHSB Resolution No. 2024-01 calculator: check 2025 (2.3%) and 2026 (1.0%) rent increase caps, 1-month advance + 2-month deposit limits, and A4 notice print. 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PH Rent Control &amp; Deposit">
+  <meta property="og:description" content="Check Philippines RA 9653 annual rent increase caps (≤ ₱10,000/mo), 1-month advance + 2-month security deposit limits, and print an A4 compliance summary.">
+  <title>PH Rent Control &amp; Deposit</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <div class="brand">
+        <div class="title-line">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+          </svg>
+          <strong data-text="appTitle">PH Rent Control</strong>
+          <span class="region-pill" dir="ltr">PH</span>
+        </div>
+        <small class="meta-ver" dir="ltr"><span id="version"></span> <span data-text="betaTag">· Beta</span> <span class="byline">by TaiOne</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Legal Basis" aria-haspopup="dialog">?</button>
+    </header>
+
+    <div id="lawReviewBanner" class="law-banner" role="status" hidden>
+      <svg class="warn-ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3L2 20h20z"/>
+        <path d="M12 10v4"/>
+        <circle cx="12" cy="17" r="0.8"/>
+      </svg>
+      <span id="lawBannerText" data-text="lawBannerText">Notice: NHSB Resolution No. 2024-01 covers 2025–2026 (review due 2027-01-01). Verify the latest DHSUD/NHSB issuance for current caps — calculator remains open for historical &amp; 2025–2026 checks.</span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabCheck" type="button" role="tab" aria-selected="true" aria-controls="panelCheck" data-text="tabCheck">Check Rent &amp; Deposit</button>
+      <button id="tabReport" type="button" role="tab" aria-selected="false" aria-controls="panelReport" data-text="tabReport">Verdict &amp; Print</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelCheck" class="left-col panel is-active" aria-labelledby="tabCheck">
+        <div id="mobileLiveStrip" class="mobile-strip" aria-live="polite">
+          <div class="strip-top">
+            <span id="stripBadge" class="status-badge is-danger">Non-Compliant</span>
+            <strong id="stripHeadline" class="num" dir="ltr">Max ₱8,585.00/mo</strong>
+          </div>
+          <p id="stripDetail" class="strip-detail num"></p>
+        </div>
+
+        <div class="preset-bar" role="group" aria-label="Sample scenarios">
+          <button id="presetViolation" type="button" class="chip-btn" data-text="presetViolation">Sample: Over-Cap + 2+2</button>
+          <button id="presetCompliant" type="button" class="chip-btn" data-text="presetCompliant">Sample: Compliant ₱8k</button>
+          <button id="presetExempt" type="button" class="chip-btn" data-text="presetExempt">Sample: Exempt ₱15k</button>
+          <button id="resetBtn" type="button" class="btn-ghost-danger" data-text="resetBtn">Reset</button>
+        </div>
+
+        <section class="card form-card">
+          <div class="card-head">
+            <h2 class="card-title" data-text="secRentCap">1. Monthly Rent &amp; Annual Cap</h2>
+            <span class="rule-tag" dir="ltr">≤ ₱10,000/mo</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="currentRent" data-text="currentRentLabel">Current monthly rent (PHP)</label>
+              <div class="input-wrap">
+                <span class="prefix" aria-hidden="true">₱</span>
+                <input id="currentRent" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" placeholder="8500">
+              </div>
+              <div class="mini-chips" role="group" aria-label="Quick current rent">
+                <button type="button" class="mini-chip" data-rent="5000">₱5,000</button>
+                <button type="button" class="mini-chip" data-rent="8500">₱8,500</button>
+                <button type="button" class="mini-chip" data-rent="10000">₱10,000</button>
+                <button type="button" class="mini-chip" data-rent="15000">₱15,000</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="proposedRent" data-text="proposedRentLabel">Proposed / new monthly rent (PHP)</label>
+              <div class="input-wrap">
+                <span class="prefix" aria-hidden="true">₱</span>
+                <input id="proposedRent" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" placeholder="8800">
+              </div>
+              <div class="mini-chips" role="group" aria-label="Quick proposed increase">
+                <button type="button" class="mini-chip" data-hike="0">Same</button>
+                <button type="button" class="mini-chip" data-hike="1">+1%</button>
+                <button type="button" class="mini-chip" data-hike="2.3">+2.3%</button>
+                <button type="button" class="mini-chip" data-hike="5">+5%</button>
+                <button type="button" class="mini-chip" data-hike="10">+10%</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-text="capYearLabel">NHSB cap period</span>
+            <div class="seg-row" role="group" aria-labelledby="capYearGroupLabel">
+              <span id="capYearGroupLabel" class="sr-only" data-text="capYearLabel">NHSB cap period</span>
+              <button id="year2026" type="button" class="seg-btn" data-year="2026" aria-pressed="true" data-text="cap2026">2026 (max +1.0%)</button>
+              <button id="year2025" type="button" class="seg-btn" data-year="2025" aria-pressed="false" data-text="cap2025">2025 (max +2.3%)</button>
+            </div>
+          </div>
+
+          <details class="opt-details" id="exceptionsDetails">
+            <summary data-text="exceptionsSummary">Unit &amp; Tenancy Exceptions (optional)</summary>
+            <div class="details-body">
+              <div class="grid-2">
+                <label class="field">
+                  <span data-text="occupancyLabel">Tenancy status</span>
+                  <select id="occupancy">
+                    <option value="existing" data-text="occExisting">Existing / renewing tenant</option>
+                    <option value="new_tenant" data-text="occNew">New tenant (unit became vacant)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span data-text="unitTypeLabel">Property classification</span>
+                  <select id="unitType">
+                    <option value="residential" data-text="unitResidential">Apartment / house / room</option>
+                    <option value="boarding_dorm" data-text="unitBoarding">Boarding house / dorm / bedspace</option>
+                    <option value="commercial_shortterm" data-text="unitCommercial">Commercial / hotel / motel</option>
+                  </select>
+                </label>
+              </div>
+              <p class="hint-note" data-text="exceptionsNote"></p>
+            </div>
+          </details>
+        </section>
+
+        <section class="card form-card">
+          <div class="card-head">
+            <h2 class="card-title" data-text="secDeposit">2. Advance Rent &amp; Security Deposit</h2>
+            <span class="rule-tag" dir="ltr">Max 1 + 2 mo</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="demandedAdvance" data-text="demandedAdvanceLabel">Demanded advance rent (PHP)</label>
+              <div class="input-wrap">
+                <span class="prefix" aria-hidden="true">₱</span>
+                <input id="demandedAdvance" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" placeholder="17000">
+              </div>
+              <div class="mini-chips" role="group" aria-label="Quick advance months">
+                <button type="button" class="mini-chip" data-adv-mo="0">0 mo</button>
+                <button type="button" class="mini-chip" data-adv-mo="1">1 mo</button>
+                <button type="button" class="mini-chip" data-adv-mo="2">2 mo</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="demandedDeposit" data-text="demandedDepositLabel">Demanded security deposit (PHP)</label>
+              <div class="input-wrap">
+                <span class="prefix" aria-hidden="true">₱</span>
+                <input id="demandedDeposit" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" placeholder="17000">
+              </div>
+              <div class="mini-chips" role="group" aria-label="Quick deposit months">
+                <button type="button" class="mini-chip" data-dep-mo="1">1 mo</button>
+                <button type="button" class="mini-chip" data-dep-mo="2">2 mo</button>
+                <button type="button" class="mini-chip" data-dep-mo="3">3 mo</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="opt-details" id="refundDetails">
+            <summary data-text="refundSummary">Move-Out Deposit Refund &amp; A4 Notice Details (optional)</summary>
+            <div class="details-body">
+              <div class="grid-2">
+                <label class="field">
+                  <span data-text="leaseStartLabel">Lease start date</span>
+                  <input id="leaseStart" type="date" size="1" dir="ltr">
+                </label>
+                <label class="field">
+                  <span data-text="leaseEndLabel">Lease end date</span>
+                  <input id="leaseEnd" type="date" size="1" dir="ltr">
+                </label>
+                <div class="field">
+                  <label for="bankInterest" data-text="bankInterestLabel">Bank interest earned on deposit (PHP)</label>
+                  <div class="input-wrap">
+                    <span class="prefix" aria-hidden="true">₱</span>
+                    <input id="bankInterest" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" placeholder="0">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="deductions" data-text="deductionsLabel">Verified unpaid utilities / damages (PHP)</label>
+                  <div class="input-wrap">
+                    <span class="prefix" aria-hidden="true">₱</span>
+                    <input id="deductions" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" placeholder="0">
+                  </div>
+                </div>
+              </div>
+              <div class="grid-2">
+                <label class="field">
+                  <span data-text="tenantNameLabel">Tenant name (for A4 print)</span>
+                  <input id="tenantName" type="text" autocomplete="off" size="1" placeholder="Optional">
+                </label>
+                <label class="field">
+                  <span data-text="landlordNameLabel">Landlord / lessor name (for A4 print)</span>
+                  <input id="landlordName" type="text" autocomplete="off" size="1" placeholder="Optional">
+                </label>
+                <label class="field span-2">
+                  <span data-text="unitAddressLabel">Unit / property address (for A4 print)</span>
+                  <input id="unitAddress" type="text" autocomplete="off" size="1" placeholder="Optional unit / barangay / city">
+                </label>
+              </div>
+            </div>
+          </details>
+        </section>
+      </section>
+
+      <aside id="panelReport" class="right-col panel" aria-labelledby="tabReport">
+        <div class="card report-card" aria-live="polite">
+          <div class="print-head">
+            <p class="print-kicker">REPUBLIC ACT NO. 9653 (RENT CONTROL ACT) · DHSUD / NHSB RES. NO. 2024-01</p>
+            <h1 class="print-title">Philippine Residential Rent &amp; Deposit Compliance Summary</h1>
+            <p id="printDateLine" class="print-date"></p>
+          </div>
+
+          <div id="printPartyBlock" class="print-party" hidden>
+            <div id="printPartyTenant"></div>
+            <div id="printPartyLandlord"></div>
+            <div id="printPartyUnit"></div>
+            <div id="printPartyLease"></div>
+          </div>
+
+          <div class="verdict-head">
+            <div>
+              <span class="verdict-kicker" data-text="verdictLabel">RA 9653 Compliance Verdict</span>
+              <h2 id="verdictTitle" class="verdict-title">Non-Compliant</h2>
+            </div>
+            <span id="statusBadge" class="status-badge is-danger" data-text="statusViolation">Non-Compliant</span>
+          </div>
+
+          <p id="verdictSummary" class="verdict-summary"></p>
+
+          <div class="metrics-section">
+            <h3 class="sub-head">Rent Increase Cap Check</h3>
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <span data-text="metricMaxRent">Max legal monthly rent</span>
+                <strong id="valMaxRent" class="num" dir="ltr">₱0.00</strong>
+                <small id="subMaxRent" class="num"></small>
+              </div>
+              <div class="metric-box">
+                <span data-text="metricProposedRent">Proposed monthly rent</span>
+                <strong id="valProposedRent" class="num" dir="ltr">₱0.00</strong>
+                <small id="subProposedRent" class="num"></small>
+              </div>
+              <div class="metric-box span-2-box" id="boxRentDiff">
+                <span data-text="metricRentDiff">Monthly rent excess</span>
+                <strong id="valRentDiff" class="num" dir="ltr">₱0.00</strong>
+                <small id="subRentDiff" class="num"></small>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-section">
+            <h3 class="sub-head">Advance &amp; Security Deposit Check (Sec. 7)</h3>
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <span data-text="metricMaxUpfront">Legal max upfront (1 adv + 2 dep)</span>
+                <strong id="valMaxUpfront" class="num" dir="ltr">₱0.00</strong>
+                <small id="subMaxUpfront" class="num"></small>
+              </div>
+              <div class="metric-box">
+                <span data-text="metricDemandedUpfront">Demanded upfront total</span>
+                <strong id="valDemandedUpfront" class="num" dir="ltr">₱0.00</strong>
+                <small id="subDemandedUpfront" class="num"></small>
+              </div>
+              <div class="metric-box span-2-box" id="boxUpfrontDiff">
+                <span data-text="metricUpfrontDiff">Upfront overcharge</span>
+                <strong id="valUpfrontDiff" class="num" dir="ltr">₱0.00</strong>
+                <small id="subUpfrontDiff" class="num"></small>
+              </div>
+            </div>
+          </div>
+
+          <div id="refundReportBox" class="metrics-section" hidden>
+            <h3 class="sub-head">Move-Out Deposit Refund</h3>
+            <div class="metrics-grid">
+              <div class="metric-box span-2-box">
+                <span data-text="metricNetRefund">Est. net deposit refund</span>
+                <strong id="valNetRefund" class="num" dir="ltr">₱0.00</strong>
+                <small id="subNetRefund" class="num"></small>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="printBtn" type="button" class="btn-primary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="7"/>
+              </svg>
+              <span data-text="printBtn">Print A4 Notice</span>
+            </button>
+            <button id="copyBtn" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-text="copyBtn">Copy Summary</span>
+            </button>
+            <button id="csvBtn" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <span data-text="csvBtn">Export CSV</span>
+            </button>
+          </div>
+
+          <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Legal Basis</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <button id="share" type="button" data-text="share">Share tool link</button>
+
+    <section class="help-section">
+      <h3 data-text="helpRulesHeading">Philippines Rent Control Rules (2025–2026)</h3>
+      <p data-text="helpRulesBody1"></p>
+      <p data-text="helpRulesBody2"></p>
+      <p data-text="helpRulesBody3"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="helpDisclaimerHeading">Applicable Region &amp; Disclaimer</h3>
+      <p data-text="helpDisclaimerBody"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="ph-rent-control.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ph-rent-control&amp;v=v001&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="toastUndo">Undo</button>
+  </div>
+</body>
+</html>
