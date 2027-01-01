@@ -1,0 +1,2359 @@
+<!doctype html>
+<html lang="en" data-region="PH">
+<head>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Philippines Rent Control Act (RA 9653) &amp; NHSB Resolution No. 2024-01 calculator: check 2025 (2.3%) and 2026 (1.0%) rent increase caps, 1-month advance + 2-month deposit limits, and A4 notice print. 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PH Rent Control &amp; Deposit">
+  <meta property="og:description" content="Check Philippines RA 9653 annual rent increase caps (≤ ₱10,000/mo), 1-month advance + 2-month security deposit limits, and print an A4 compliance summary.">
+  <title>PH Rent Control &amp; Deposit</title>
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --surface-alt: #ece9de;
+  --ink: #222b25;
+  --ink-muted: #556159;
+  --accent: #24483e;
+  --accent-ink: #ffffff;
+  --ok: #1f5c3a;
+  --ok-bg: #e6f2ea;
+  --warn: #8c5a14;
+  --warn-bg: #fbf1dc;
+  --danger: #942b2b;
+  --danger-bg: #fae9e9;
+  --line: #dad7cb;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 28px;
+  font: 100%/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(20px, 3.5svh, 40px); }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 14px; }
+}
+
+* { box-sizing: border-box; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media screen {
+  [hidden] { display: none !important; }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right))
+           max(18px, env(safe-area-inset-bottom))
+           max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+}
+
+main {
+  width: min(100%, 74rem);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+  min-height: 44px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.title-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.brand-ico {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.title-line strong {
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.region-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.meta-ver {
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.byline { opacity: 0.85; }
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: filter 0.12s ease, background-color 0.12s ease;
+}
+
+button:active { filter: brightness(0.92); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#help {
+  padding: 0 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.law-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  border: 1px solid #e4cb96;
+  color: var(--warn);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.warn-ico {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 14px;
+}
+
+.tabs button {
+  background: transparent;
+  min-height: var(--tap-min);
+  padding: 6px 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px #00000014;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.panel { display: none; min-width: 0; }
+.panel.is-active { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+
+.mobile-strip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+.strip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.strip-detail {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.chip-btn {
+  min-height: 44px;
+  padding: 6px 11px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 10px;
+}
+
+.chip-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-ghost-danger {
+  margin-inline-start: auto;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--danger);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+  min-width: 0;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.rule-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  min-width: 0;
+}
+
+.field label,
+.field > span,
+.field-label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.input-wrap:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.prefix {
+  font-weight: 700;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.input-wrap input {
+  width: 0;
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 42px;
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  outline: none;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.field input[type="text"]:not(.input-wrap input),
+.field input[type="date"],
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.mini-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.mini-chip {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 6px 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1px solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-chip:hover { border-color: var(--line); }
+
+.seg-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.seg-btn {
+  min-height: 44px;
+  padding: 7px 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.opt-details {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  min-width: 0;
+}
+
+.opt-details summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.opt-details summary::-webkit-details-marker { display: none; }
+.opt-details summary::before {
+  content: '+';
+  display: inline-block;
+  width: 18px;
+  font-weight: 700;
+}
+.opt-details[open] summary::before { content: '−'; }
+
+.details-body {
+  padding-top: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.hint-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.verdict-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.verdict-kicker {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.verdict-title {
+  margin: 2px 0 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.status-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-badge.is-ok { background: var(--ok-bg); color: var(--ok); }
+.status-badge.is-danger { background: var(--danger-bg); color: var(--danger); }
+.status-badge.is-warn { background: var(--warn-bg); color: var(--warn); }
+
+.verdict-summary {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.metrics-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.sub-head {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+}
+
+.metric-box span {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.metric-box strong {
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.metric-box small {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.metric-box.is-danger {
+  background: var(--danger-bg);
+  border-color: #e6b8b8;
+}
+.metric-box.is-danger strong { color: var(--danger); }
+
+.metric-box.is-ok {
+  background: var(--ok-bg);
+  border-color: #bad8c5;
+}
+.metric-box.is-ok strong { color: var(--ok); }
+
+.span-2-box { grid-column: 1 / -1; }
+
+.num { font-variant-numeric: tabular-nums; }
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 13px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 10px;
+  flex: 1 1 auto;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.btn-ico {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.print-head { display: none; }
+.print-party { display: none; }
+
+dialog {
+  width: min(100% - 24px, 34rem);
+  max-height: 88dvh;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 18px;
+  box-shadow: 0 18px 42px #00000028;
+}
+
+dialog::backdrop { background: #00000055; }
+
+dialog form {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+  padding: 2px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+dialog h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+dialog h3 {
+  margin: 14px 0 6px;
+  font-size: 0.94rem;
+}
+
+dialog p {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+#close {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+#share {
+  width: 100%;
+  margin-bottom: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.help-section {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+#update {
+  width: 100%;
+  margin: 10px 0 8px;
+  font-weight: 600;
+}
+
+#offline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-decoration: none;
+  margin: 10px 0 6px;
+  font-weight: 600;
+}
+
+#offline small {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+#updateStatus {
+  display: block;
+  min-height: 1.2em;
+  font-size: 0.84rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+#versions {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+#versions summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  min-height: 36px;
+}
+
+.current-version {
+  font-size: 0.86rem;
+  margin: 6px 0;
+}
+
+#pastVersions {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: grid;
+  gap: 6px;
+}
+
+#pastVersions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--bg);
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+#pastVersions li div,
+#pastVersions li span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+dialog footer {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.footer-links {
+  display: grid;
+  gap: 6px;
+}
+
+.footer-links a {
+  color: var(--accent);
+  font-size: 0.88rem;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+#toast {
+  position: fixed;
+  inset: auto auto 20px 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  border: 1px solid #1b362e;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 9px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px #00000028;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(92vw, 34rem);
+}
+
+#toast:not(:popover-open):not(.show) { display: none; }
+
+#undoBtn {
+  min-height: 34px;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff26;
+  color: #fff;
+  border: 1px solid #ffffff55;
+  font-size: 0.82rem;
+}
+
+@media (min-width: 540px) {
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .span-2 { grid-column: 1 / -1; }
+}
+
+@media (min-width: 900px) {
+  .tabs,
+  .mobile-strip { display: none; }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: 14px;
+  }
+
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .right-col {
+    position: sticky;
+    top: 14px;
+    max-height: calc(100dvh - 28px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  :root { --top-gap: 10px; }
+
+  .app-header { gap: 8px; }
+  .brand { gap: 5px; }
+  .title-line strong { font-size: 0.98rem; }
+  .meta-ver { font-size: 0.74rem; }
+
+  .card { padding: 12px 13px; }
+  .preset-bar { gap: 5px; }
+  .chip-btn, .btn-ghost-danger { font-size: 0.8rem; padding: 6px 9px; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+
+  body {
+    padding: 0;
+    background: #fff;
+    color: #111;
+    display: block;
+  }
+
+  main { width: 100%; display: block; }
+
+  .app-header,
+  .tabs,
+  .left-col,
+  .action-row,
+  #help,
+  dialog,
+  #toast {
+    display: none !important;
+  }
+
+  .law-banner[hidden],
+  .metrics-section[hidden],
+  #refundReportBox[hidden],
+  .print-party[hidden] { display: none !important; }
+
+  .workspace { display: block; }
+
+  .right-col,
+  #panelReport {
+    display: block !important;
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .report-card {
+    border: 0;
+    padding: 0;
+    background: #fff;
+    gap: 14px;
+  }
+
+  .print-head {
+    display: block;
+    border-bottom: 2px solid #222;
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+  }
+
+  .print-kicker {
+    margin: 0;
+    font-size: 9pt;
+    letter-spacing: 0.04em;
+    color: #444;
+  }
+
+  .print-title {
+    margin: 4px 0 2px;
+    font-size: 16pt;
+    color: #111;
+  }
+
+  .print-date {
+    margin: 0;
+    font-size: 9.5pt;
+    color: #444;
+  }
+
+  .print-party:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 9.5pt;
+  }
+
+  .metric-box {
+    background: #fff !important;
+    border: 1px solid #bbb !important;
+  }
+
+  .status-badge {
+    border: 1px solid #444;
+    background: #f5f5f5 !important;
+    color: #111 !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <div class="brand">
+        <div class="title-line">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+          </svg>
+          <strong data-text="appTitle">PH Rent Control</strong>
+          <span class="region-pill" dir="ltr">PH</span>
+        </div>
+        <small class="meta-ver" dir="ltr"><span id="version"></span> <span data-text="betaTag">· Beta</span> <span class="byline">by TaiOne</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Legal Basis" aria-haspopup="dialog">?</button>
+    </header>
+
+    <div id="lawReviewBanner" class="law-banner" role="status" hidden>
+      <svg class="warn-ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3L2 20h20z"/>
+        <path d="M12 10v4"/>
+        <circle cx="12" cy="17" r="0.8"/>
+      </svg>
+      <span id="lawBannerText" data-text="lawBannerText">Notice: NHSB Resolution No. 2024-01 covers 2025–2026 (review due 2027-01-01). Verify the latest DHSUD/NHSB issuance for current caps — calculator remains open for historical &amp; 2025–2026 checks.</span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabCheck" type="button" role="tab" aria-selected="true" aria-controls="panelCheck" data-text="tabCheck">Check Rent &amp; Deposit</button>
+      <button id="tabReport" type="button" role="tab" aria-selected="false" aria-controls="panelReport" data-text="tabReport">Verdict &amp; Print</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelCheck" class="left-col panel is-active" aria-labelledby="tabCheck">
+        <div id="mobileLiveStrip" class="mobile-strip" aria-live="polite">
+          <div class="strip-top">
+            <span id="stripBadge" class="status-badge is-danger">Non-Compliant</span>
+            <strong id="stripHeadline" class="num" dir="ltr">Max ₱8,585.00/mo</strong>
+          </div>
+          <p id="stripDetail" class="strip-detail num"></p>
+        </div>
+
+        <div class="preset-bar" role="group" aria-label="Sample scenarios">
+          <button id="presetViolation" type="button" class="chip-btn" data-text="presetViolation">Sample: Over-Cap + 2+2</button>
+          <button id="presetCompliant" type="button" class="chip-btn" data-text="presetCompliant">Sample: Compliant ₱8k</button>
+          <button id="presetExempt" type="button" class="chip-btn" data-text="presetExempt">Sample: Exempt ₱15k</button>
+          <button id="resetBtn" type="button" class="btn-ghost-danger" data-text="resetBtn">Reset</button>
+        </div>
+
+        <section class="card form-card">
+          <div class="card-head">
+            <h2 class="card-title" data-text="secRentCap">1. Monthly Rent &amp; Annual Cap</h2>
+            <span class="rule-tag" dir="ltr">≤ ₱10,000/mo</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="currentRent" data-text="currentRentLabel">Current monthly rent (PHP)</label>
+              <div class="input-wrap">
+                <span class="prefix" aria-hidden="true">₱</span>
+                <input id="currentRent" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" placeholder="8500">
+              </div>
+              <div class="mini-chips" role="group" aria-label="Quick current rent">
+                <button type="button" class="mini-chip" data-rent="5000">₱5,000</button>
+                <button type="button" class="mini-chip" data-rent="8500">₱8,500</button>
+                <button type="button" class="mini-chip" data-rent="10000">₱10,000</button>
+                <button type="button" class="mini-chip" data-rent="15000">₱15,000</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="proposedRent" data-text="proposedRentLabel">Proposed / new monthly rent (PHP)</label>
+              <div class="input-wrap">
+                <span class="prefix" aria-hidden="true">₱</span>
+                <input id="proposedRent" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" placeholder="8800">
+              </div>
+              <div class="mini-chips" role="group" aria-label="Quick proposed increase">
+                <button type="button" class="mini-chip" data-hike="0">Same</button>
+                <button type="button" class="mini-chip" data-hike="1">+1%</button>
+                <button type="button" class="mini-chip" data-hike="2.3">+2.3%</button>
+                <button type="button" class="mini-chip" data-hike="5">+5%</button>
+                <button type="button" class="mini-chip" data-hike="10">+10%</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-text="capYearLabel">NHSB cap period</span>
+            <div class="seg-row" role="group" aria-labelledby="capYearGroupLabel">
+              <span id="capYearGroupLabel" class="sr-only" data-text="capYearLabel">NHSB cap period</span>
+              <button id="year2026" type="button" class="seg-btn" data-year="2026" aria-pressed="true" data-text="cap2026">2026 (max +1.0%)</button>
+              <button id="year2025" type="button" class="seg-btn" data-year="2025" aria-pressed="false" data-text="cap2025">2025 (max +2.3%)</button>
+            </div>
+          </div>
+
+          <details class="opt-details" id="exceptionsDetails">
+            <summary data-text="exceptionsSummary">Unit &amp; Tenancy Exceptions (optional)</summary>
+            <div class="details-body">
+              <div class="grid-2">
+                <label class="field">
+                  <span data-text="occupancyLabel">Tenancy status</span>
+                  <select id="occupancy">
+                    <option value="existing" data-text="occExisting">Existing / renewing tenant</option>
+                    <option value="new_tenant" data-text="occNew">New tenant (unit became vacant)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span data-text="unitTypeLabel">Property classification</span>
+                  <select id="unitType">
+                    <option value="residential" data-text="unitResidential">Apartment / house / room</option>
+                    <option value="boarding_dorm" data-text="unitBoarding">Boarding house / dorm / bedspace</option>
+                    <option value="commercial_shortterm" data-text="unitCommercial">Commercial / hotel / motel</option>
+                  </select>
+                </label>
+              </div>
+              <p class="hint-note" data-text="exceptionsNote"></p>
+            </div>
+          </details>
+        </section>
+
+        <section class="card form-card">
+          <div class="card-head">
+            <h2 class="card-title" data-text="secDeposit">2. Advance Rent &amp; Security Deposit</h2>
+            <span class="rule-tag" dir="ltr">Max 1 + 2 mo</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="demandedAdvance" data-text="demandedAdvanceLabel">Demanded advance rent (PHP)</label>
+              <div class="input-wrap">
+                <span class="prefix" aria-hidden="true">₱</span>
+                <input id="demandedAdvance" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" placeholder="17000">
+              </div>
+              <div class="mini-chips" role="group" aria-label="Quick advance months">
+                <button type="button" class="mini-chip" data-adv-mo="0">0 mo</button>
+                <button type="button" class="mini-chip" data-adv-mo="1">1 mo</button>
+                <button type="button" class="mini-chip" data-adv-mo="2">2 mo</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="demandedDeposit" data-text="demandedDepositLabel">Demanded security deposit (PHP)</label>
+              <div class="input-wrap">
+                <span class="prefix" aria-hidden="true">₱</span>
+                <input id="demandedDeposit" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" placeholder="17000">
+              </div>
+              <div class="mini-chips" role="group" aria-label="Quick deposit months">
+                <button type="button" class="mini-chip" data-dep-mo="1">1 mo</button>
+                <button type="button" class="mini-chip" data-dep-mo="2">2 mo</button>
+                <button type="button" class="mini-chip" data-dep-mo="3">3 mo</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="opt-details" id="refundDetails">
+            <summary data-text="refundSummary">Move-Out Deposit Refund &amp; A4 Notice Details (optional)</summary>
+            <div class="details-body">
+              <div class="grid-2">
+                <label class="field">
+                  <span data-text="leaseStartLabel">Lease start date</span>
+                  <input id="leaseStart" type="date" size="1" dir="ltr">
+                </label>
+                <label class="field">
+                  <span data-text="leaseEndLabel">Lease end date</span>
+                  <input id="leaseEnd" type="date" size="1" dir="ltr">
+                </label>
+                <div class="field">
+                  <label for="bankInterest" data-text="bankInterestLabel">Bank interest earned on deposit (PHP)</label>
+                  <div class="input-wrap">
+                    <span class="prefix" aria-hidden="true">₱</span>
+                    <input id="bankInterest" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" placeholder="0">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="deductions" data-text="deductionsLabel">Verified unpaid utilities / damages (PHP)</label>
+                  <div class="input-wrap">
+                    <span class="prefix" aria-hidden="true">₱</span>
+                    <input id="deductions" type="text" inputmode="decimal" autocomplete="off" size="1" dir="ltr" placeholder="0">
+                  </div>
+                </div>
+              </div>
+              <div class="grid-2">
+                <label class="field">
+                  <span data-text="tenantNameLabel">Tenant name (for A4 print)</span>
+                  <input id="tenantName" type="text" autocomplete="off" size="1" placeholder="Optional">
+                </label>
+                <label class="field">
+                  <span data-text="landlordNameLabel">Landlord / lessor name (for A4 print)</span>
+                  <input id="landlordName" type="text" autocomplete="off" size="1" placeholder="Optional">
+                </label>
+                <label class="field span-2">
+                  <span data-text="unitAddressLabel">Unit / property address (for A4 print)</span>
+                  <input id="unitAddress" type="text" autocomplete="off" size="1" placeholder="Optional unit / barangay / city">
+                </label>
+              </div>
+            </div>
+          </details>
+        </section>
+      </section>
+
+      <aside id="panelReport" class="right-col panel" aria-labelledby="tabReport">
+        <div class="card report-card" aria-live="polite">
+          <div class="print-head">
+            <p class="print-kicker">REPUBLIC ACT NO. 9653 (RENT CONTROL ACT) · DHSUD / NHSB RES. NO. 2024-01</p>
+            <h1 class="print-title">Philippine Residential Rent &amp; Deposit Compliance Summary</h1>
+            <p id="printDateLine" class="print-date"></p>
+          </div>
+
+          <div id="printPartyBlock" class="print-party" hidden>
+            <div id="printPartyTenant"></div>
+            <div id="printPartyLandlord"></div>
+            <div id="printPartyUnit"></div>
+            <div id="printPartyLease"></div>
+          </div>
+
+          <div class="verdict-head">
+            <div>
+              <span class="verdict-kicker" data-text="verdictLabel">RA 9653 Compliance Verdict</span>
+              <h2 id="verdictTitle" class="verdict-title">Non-Compliant</h2>
+            </div>
+            <span id="statusBadge" class="status-badge is-danger" data-text="statusViolation">Non-Compliant</span>
+          </div>
+
+          <p id="verdictSummary" class="verdict-summary"></p>
+
+          <div class="metrics-section">
+            <h3 class="sub-head">Rent Increase Cap Check</h3>
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <span data-text="metricMaxRent">Max legal monthly rent</span>
+                <strong id="valMaxRent" class="num" dir="ltr">₱0.00</strong>
+                <small id="subMaxRent" class="num"></small>
+              </div>
+              <div class="metric-box">
+                <span data-text="metricProposedRent">Proposed monthly rent</span>
+                <strong id="valProposedRent" class="num" dir="ltr">₱0.00</strong>
+                <small id="subProposedRent" class="num"></small>
+              </div>
+              <div class="metric-box span-2-box" id="boxRentDiff">
+                <span data-text="metricRentDiff">Monthly rent excess</span>
+                <strong id="valRentDiff" class="num" dir="ltr">₱0.00</strong>
+                <small id="subRentDiff" class="num"></small>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-section">
+            <h3 class="sub-head">Advance &amp; Security Deposit Check (Sec. 7)</h3>
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <span data-text="metricMaxUpfront">Legal max upfront (1 adv + 2 dep)</span>
+                <strong id="valMaxUpfront" class="num" dir="ltr">₱0.00</strong>
+                <small id="subMaxUpfront" class="num"></small>
+              </div>
+              <div class="metric-box">
+                <span data-text="metricDemandedUpfront">Demanded upfront total</span>
+                <strong id="valDemandedUpfront" class="num" dir="ltr">₱0.00</strong>
+                <small id="subDemandedUpfront" class="num"></small>
+              </div>
+              <div class="metric-box span-2-box" id="boxUpfrontDiff">
+                <span data-text="metricUpfrontDiff">Upfront overcharge</span>
+                <strong id="valUpfrontDiff" class="num" dir="ltr">₱0.00</strong>
+                <small id="subUpfrontDiff" class="num"></small>
+              </div>
+            </div>
+          </div>
+
+          <div id="refundReportBox" class="metrics-section" hidden>
+            <h3 class="sub-head">Move-Out Deposit Refund</h3>
+            <div class="metrics-grid">
+              <div class="metric-box span-2-box">
+                <span data-text="metricNetRefund">Est. net deposit refund</span>
+                <strong id="valNetRefund" class="num" dir="ltr">₱0.00</strong>
+                <small id="subNetRefund" class="num"></small>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="printBtn" type="button" class="btn-primary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="7"/>
+              </svg>
+              <span data-text="printBtn">Print A4 Notice</span>
+            </button>
+            <button id="copyBtn" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-text="copyBtn">Copy Summary</span>
+            </button>
+            <button id="csvBtn" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <span data-text="csvBtn">Export CSV</span>
+            </button>
+          </div>
+
+          <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Legal Basis</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <button id="share" type="button" data-text="share">Share tool link</button>
+
+    <section class="help-section">
+      <h3 data-text="helpRulesHeading">Philippines Rent Control Rules (2025–2026)</h3>
+      <p data-text="helpRulesBody1"></p>
+      <p data-text="helpRulesBody2"></p>
+      <p data-text="helpRulesBody3"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="helpDisclaimerHeading">Applicable Region &amp; Disclaimer</h3>
+      <p data-text="helpDisclaimerBody"></p>
+    </section>
+
+    <p data-text="fixedVersion"></p>
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ph-rent-control&amp;v=v001&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="toastUndo">Undo</button>
+  </div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+const messages = {
+  en: {
+    name: 'English',
+    appTitle: 'PH Rent Control',
+    regionTag: 'Philippines · RA 9653',
+    betaTag: '· Beta',
+    pastTitle: 'Version history',
+    pastCurrent: 'Current version',
+    pastHint: 'Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.',
+    openPast: 'Open',
+    savePast: 'Download',
+    pastAll: 'Show all versions',
+    pastLoading: 'Loading…',
+    pastEmpty: 'No earlier versions available.',
+    pastUnavailable: 'Connect to the internet and reopen version history to retry.',
+    language: 'Language',
+    auto: 'Automatic',
+    help: 'Help & Legal Basis',
+    close: 'Close',
+    installApple: 'In Safari, tap Share → Add to Home Screen → Add.',
+    installAndroid: 'In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.',
+    download: 'Download offline HTML',
+    browserUpdates: 'Your browser checks for updates when you open this page.',
+    updates: 'To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.',
+    downloadHelp: 'Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.',
+    fixedVersion: 'The HTML file never updates itself, even online. Download it again for a newer version.',
+    author: 'TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.',
+    feedback: 'Report issue / suggestion / wish',
+    moreApps: 'More apps by TaiOne ↗',
+    moreAppsAria: 'More apps by TaiOne (opens in a new tab)',
+    share: 'Share tool link',
+    shareCopied: 'Tool link copied.',
+    shareFailed: 'Unable to share or copy the link.',
+    checkUpdate: 'Check for updates and install',
+    checking: 'Checking…',
+    latest: 'Already up to date.',
+    updated: 'Update saved. It will apply next time you open the app.',
+    updateFailed: 'Update failed. Try again when online.',
+    tabCheck: 'Check Rent & Deposit',
+    tabReport: 'Verdict & Print',
+    lawBannerText: 'Notice: NHSB Resolution No. 2024-01 covers 2025–2026 (review due 2027-01-01). Verify the latest DHSUD/NHSB issuance for current caps — calculator remains open for historical & 2025–2026 checks.',
+    presetViolation: 'Sample: Over-Cap + 2+2',
+    presetCompliant: 'Sample: Compliant ₱8k',
+    presetExempt: 'Sample: Exempt ₱15k',
+    resetBtn: 'Reset',
+    toastUndo: 'Undo',
+    toastUndone: 'Previous values restored.',
+    toastReset: 'Reset to blank check.',
+    toastSample: 'Sample scenario loaded.',
+    toastCopied: 'Compliance summary copied.',
+    toastCsv: 'CSV exported.',
+    secRentCap: '1. Monthly Rent & Annual Cap',
+    currentRentLabel: 'Current monthly rent (PHP)',
+    proposedRentLabel: 'Proposed / new monthly rent (PHP)',
+    capYearLabel: 'NHSB cap period',
+    cap2026: '2026 (max +1.0%)',
+    cap2025: '2025 (max +2.3%)',
+    exceptionsSummary: 'Unit & Tenancy Exceptions (optional)',
+    occupancyLabel: 'Tenancy status',
+    occExisting: 'Existing / renewing tenant',
+    occNew: 'New tenant (unit became vacant)',
+    unitTypeLabel: 'Property classification',
+    unitResidential: 'Apartment / house / room',
+    unitBoarding: 'Boarding house / dorm / bedspace',
+    unitCommercial: 'Commercial / hotel / motel',
+    exceptionsNote: 'Vacant units leased to a new tenant are exempt from the annual % hike cap, though covered residential units (≤ ₱10,000) remain subject to the 1-mo advance & 2-mo deposit limit. Boarding/dorm units allow only one increase per calendar year.',
+    secDeposit: '2. Advance Rent & Security Deposit',
+    demandedAdvanceLabel: 'Demanded advance rent (PHP)',
+    demandedDepositLabel: 'Demanded security deposit (PHP)',
+    refundSummary: 'Move-Out Deposit Refund & A4 Notice Details (optional)',
+    leaseStartLabel: 'Lease start date',
+    leaseEndLabel: 'Lease end date',
+    bankInterestLabel: 'Bank interest earned on deposit (PHP)',
+    deductionsLabel: 'Verified unpaid utilities / damages (PHP)',
+    tenantNameLabel: 'Tenant name (for A4 print)',
+    landlordNameLabel: 'Landlord / lessor name (for A4 print)',
+    unitAddressLabel: 'Unit / property address (for A4 print)',
+    verdictLabel: 'RA 9653 Compliance Verdict',
+    statusViolation: 'Non-Compliant',
+    statusCompliant: 'Compliant',
+    statusExempt: 'Exempt (> ₱10k / Type)',
+    statusIncomplete: 'Enter Rent',
+    metricMaxRent: 'Max legal monthly rent',
+    metricProposedRent: 'Proposed monthly rent',
+    metricRentDiff: 'Monthly rent excess',
+    metricMaxUpfront: 'Legal max upfront (1 adv + 2 dep)',
+    metricDemandedUpfront: 'Demanded upfront total',
+    metricUpfrontDiff: 'Upfront overcharge',
+    metricNetRefund: 'Est. net deposit refund',
+    printBtn: 'Print A4 Notice',
+    copyBtn: 'Copy Summary',
+    csvBtn: 'Export CSV',
+    disclaimerShort: 'For local estimation reference only — not formal legal advice. Based on Philippine Rent Control Act (RA 9653, extended via RA 11571) & NHSB Resolution No. 2024-01 (2025–2026; DHSUD).',
+    helpRulesHeading: 'Philippines Rent Control Rules (2025–2026)',
+    helpRulesBody1: 'Coverage (RA 9653 & NHSB Res. No. 2024-01): Applies to residential units with monthly rent of ₱10,000 or less. For the same continuing tenant, annual increases are capped at 2.3% in 2025 and 1.0% in 2026.',
+    helpRulesBody2: 'Advance & Deposit (RA 9653 Sec. 7): Landlords cannot demand more than 1 month advance rent and 2 months security deposit. Security deposits must be kept in a bank account under the lessor’s name, with all earned bank interest returned to the tenant at lease end (less lawful unpaid utilities/damages).',
+    helpRulesBody3: 'Disputes & Mediation: Unlawful rent hikes or deposit withholding fall under mandatory Barangay Mediation (Katarungang Pambarangay) before court action. Official reference: DHSUD (dhsud.gov.ph).',
+    helpDisclaimerHeading: 'Applicable Region & Disclaimer',
+    helpDisclaimerBody: 'Philippines (PH) only. For local estimation reference only — not formal legal or tax advice. Verify current NHSB/DHSUD circulars before formal proceedings.'
+  }
+};
+
+function matchLanguage(code) {
+  if (!code) return null;
+  const raw = String(code).trim().toLowerCase();
+  if (raw === 'en' || raw.startsWith('en-')) return 'en';
+  return null;
+}
+
+function detectLanguage(list, fallback) {
+  const first = list?.[0] || fallback;
+  return matchLanguage(first) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Philippines Rent Control Act (RA 9653, extended through Dec 31, 2027 by RA 11571)
+// and NHSB Resolution No. 2024-01 (2025: 2.3% cap; 2026: 1.0% cap for covered units <= PHP 10,000/mo).
+// All monetary calculations use integer centavos (1 PHP = 100 centavos) for exact arithmetic.
+
+const LAW_META = Object.freeze({
+  region: 'PH',
+  taxYear: '2025-2026',
+  effectiveFrom: '2025-01-01',
+  reviewDue: '2027-01-01',
+  authority: 'DHSUD / NHSB (RA 9653, NHSB Res. No. 2024-01)',
+  officialUrl: 'https://dhsud.gov.ph/'
+});
+
+const CAP_THRESHOLD_CENTAVOS = 1_000_000; // PHP 10,000.00 / month
+const MAX_PHP_CENTAVOS = 100_000_000; // PHP 1,000,000.00 sanity ceiling
+const MAX_ADVANCE_MONTHS = 1;
+const MAX_DEPOSIT_MONTHS = 2;
+
+const CAP_RATES = Object.freeze({
+  '2026': Object.freeze({ year: 2026, bps: 100, pct: 1.0, resolution: 'NHSB Res. No. 2024-01' }),
+  '2025': Object.freeze({ year: 2025, bps: 230, pct: 2.3, resolution: 'NHSB Res. No. 2024-01' })
+});
+
+const UNIT_TYPES = new Set(['residential', 'boarding_dorm', 'commercial_shortterm']);
+const OCCUPANCY_TYPES = new Set(['existing', 'new_tenant']);
+
+function toCentavos(val, fallback = 0) {
+  if (val === '' || val === null || val === undefined) return fallback;
+  const cleaned = typeof val === 'string' ? val.replaceAll(',', '').trim() : val;
+  const n = Number(cleaned);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(MAX_PHP_CENTAVOS, Math.max(0, Math.round(n * 100)));
+}
+
+function clampCentavos(val, fallback = 0) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(MAX_PHP_CENTAVOS, Math.max(0, Math.round(n)));
+}
+
+function parseUtcDate(isoStr) {
+  if (typeof isoStr !== 'string') return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoStr.trim());
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const utcMs = Date.UTC(year, month - 1, day);
+  const check = new Date(utcMs);
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() !== month - 1 ||
+    check.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return utcMs;
+}
+
+function daysBetweenUtc(startIso, endIso) {
+  const startMs = parseUtcDate(startIso);
+  const endMs = parseUtcDate(endIso);
+  if (startMs === null || endMs === null || endMs < startMs) return null;
+  return Math.round((endMs - startMs) / 86_400_000);
+}
+
+function toUtcIsoDate(dateInput = new Date()) {
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  if (Number.isNaN(d.getTime())) return '1970-01-01';
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function isLawReviewDue(now = new Date()) {
+  const todayIso = toUtcIsoDate(now);
+  const todayMs = parseUtcDate(todayIso);
+  const dueMs = parseUtcDate(LAW_META.reviewDue);
+  if (todayMs === null || dueMs === null) return false;
+  return todayMs >= dueMs;
+}
+
+function normalizeConfig(input = {}) {
+  const capYear = Object.hasOwn(CAP_RATES, String(input.capYear)) ? String(input.capYear) : '2026';
+  const occupancy = OCCUPANCY_TYPES.has(input.occupancy) ? input.occupancy : 'existing';
+  const unitType = UNIT_TYPES.has(input.unitType) ? input.unitType : 'residential';
+  const currentCentavos = clampCentavos(input.currentCentavos, 850_000);
+  const proposedCentavos = clampCentavos(input.proposedCentavos, 880_000);
+  const demandedAdvanceCentavos = clampCentavos(input.demandedAdvanceCentavos, 1_700_000);
+  const demandedDepositCentavos = clampCentavos(input.demandedDepositCentavos, 1_700_000);
+  const bankInterestCentavos = clampCentavos(input.bankInterestCentavos, 0);
+  const deductionsCentavos = clampCentavos(input.deductionsCentavos, 0);
+  const leaseStart = typeof input.leaseStart === 'string' && parseUtcDate(input.leaseStart) !== null ? input.leaseStart : '';
+  const leaseEnd = typeof input.leaseEnd === 'string' && parseUtcDate(input.leaseEnd) !== null ? input.leaseEnd : '';
+  const tenantName = typeof input.tenantName === 'string' ? input.tenantName.slice(0, 80) : '';
+  const landlordName = typeof input.landlordName === 'string' ? input.landlordName.slice(0, 80) : '';
+  const unitAddress = typeof input.unitAddress === 'string' ? input.unitAddress.slice(0, 120) : '';
+  return {
+    capYear,
+    occupancy,
+    unitType,
+    currentCentavos,
+    proposedCentavos,
+    demandedAdvanceCentavos,
+    demandedDepositCentavos,
+    bankInterestCentavos,
+    deductionsCentavos,
+    leaseStart,
+    leaseEnd,
+    tenantName,
+    landlordName,
+    unitAddress
+  };
+}
+
+function evaluateRentControl(input = {}) {
+  const cfg = normalizeConfig(input);
+  const cap = CAP_RATES[cfg.capYear];
+
+  const hasValidCurrent = cfg.currentCentavos > 0;
+  const isAmountCovered = hasValidCurrent && cfg.currentCentavos <= CAP_THRESHOLD_CENTAVOS;
+  const isUnitTypeCovered = cfg.unitType !== 'commercial_shortterm';
+  const isDepositCovered = isAmountCovered && isUnitTypeCovered;
+  const isHikeCovered = isDepositCovered && cfg.occupancy === 'existing';
+
+  // Cap increase strictly floored to centavos so legal cap percentage is never exceeded.
+  const maxIncreaseCentavos = isHikeCovered
+    ? Math.floor((cfg.currentCentavos * cap.bps) / 10_000)
+    : 0;
+  const maxLegalRentCentavos = isHikeCovered
+    ? cfg.currentCentavos + maxIncreaseCentavos
+    : cfg.proposedCentavos;
+
+  const actualIncreaseCentavos = cfg.proposedCentavos - cfg.currentCentavos;
+  const actualIncreasePct = cfg.currentCentavos > 0
+    ? (actualIncreaseCentavos / cfg.currentCentavos) * 100
+    : 0;
+
+  const rentExcessCentavos = isHikeCovered
+    ? Math.max(0, cfg.proposedCentavos - maxLegalRentCentavos)
+    : 0;
+  const annualRentExcessCentavos = rentExcessCentavos * 12;
+  const isRentCompliant = !isHikeCovered || cfg.proposedCentavos <= maxLegalRentCentavos;
+
+  // Deposit & advance check applies to covered residential units (RA 9653 Sec. 7).
+  // Basis is legal monthly rent (or current/proposed when new tenant / exempt from hike cap).
+  const depositBasisCentavos = isHikeCovered
+    ? Math.min(cfg.proposedCentavos > 0 ? cfg.proposedCentavos : cfg.currentCentavos, maxLegalRentCentavos)
+    : (cfg.proposedCentavos > 0 ? cfg.proposedCentavos : cfg.currentCentavos);
+
+  const maxAdvanceCentavos = isDepositCovered ? depositBasisCentavos * MAX_ADVANCE_MONTHS : cfg.demandedAdvanceCentavos;
+  const maxDepositCentavos = isDepositCovered ? depositBasisCentavos * MAX_DEPOSIT_MONTHS : cfg.demandedDepositCentavos;
+  const maxUpfrontCentavos = maxAdvanceCentavos + maxDepositCentavos;
+
+  const demandedUpfrontCentavos = cfg.demandedAdvanceCentavos + cfg.demandedDepositCentavos;
+  const advanceExcessCentavos = isDepositCovered ? Math.max(0, cfg.demandedAdvanceCentavos - maxAdvanceCentavos) : 0;
+  const depositExcessCentavos = isDepositCovered ? Math.max(0, cfg.demandedDepositCentavos - maxDepositCentavos) : 0;
+  // RA 9653 Sec. 7 caps advance (1 mo) and security deposit (2 mo) independently.
+  const upfrontExcessCentavos = isDepositCovered ? (advanceExcessCentavos + depositExcessCentavos) : 0;
+  const upfrontNetDiffCentavos = isDepositCovered ? (demandedUpfrontCentavos - maxUpfrontCentavos) : 0;
+
+  const isAdvanceCompliant = !isDepositCovered || cfg.demandedAdvanceCentavos <= maxAdvanceCentavos;
+  const isDepositCompliant = !isDepositCovered || cfg.demandedDepositCentavos <= maxDepositCentavos;
+  const isUpfrontCompliant = isAdvanceCompliant && isDepositCompliant;
+
+  // Move-out security deposit refund computation
+  const grossDepositPoolCentavos = cfg.demandedDepositCentavos + cfg.bankInterestCentavos;
+  const netRefundCentavos = Math.max(0, grossDepositPoolCentavos - cfg.deductionsCentavos);
+  const deductionShortfallCentavos = Math.max(0, cfg.deductionsCentavos - grossDepositPoolCentavos);
+  const leaseDays = (cfg.leaseStart && cfg.leaseEnd) ? daysBetweenUtc(cfg.leaseStart, cfg.leaseEnd) : null;
+
+  let overallStatus = 'compliant';
+  if (!hasValidCurrent) {
+    overallStatus = 'incomplete';
+  } else if (!isDepositCovered) {
+    overallStatus = 'exempt';
+  } else if (!isRentCompliant || !isUpfrontCompliant) {
+    overallStatus = 'violation';
+  }
+
+  return {
+    config: cfg,
+    cap,
+    hasValidCurrent,
+    isAmountCovered,
+    isUnitTypeCovered,
+    isDepositCovered,
+    isHikeCovered,
+    maxIncreaseCentavos,
+    maxLegalRentCentavos,
+    actualIncreaseCentavos,
+    actualIncreasePct,
+    rentExcessCentavos,
+    annualRentExcessCentavos,
+    isRentCompliant,
+    depositBasisCentavos,
+    maxAdvanceCentavos,
+    maxDepositCentavos,
+    maxUpfrontCentavos,
+    demandedUpfrontCentavos,
+    advanceExcessCentavos,
+    depositExcessCentavos,
+    upfrontExcessCentavos,
+    upfrontNetDiffCentavos,
+    isAdvanceCompliant,
+    isDepositCompliant,
+    isUpfrontCompliant,
+    grossDepositPoolCentavos,
+    netRefundCentavos,
+    deductionShortfallCentavos,
+    leaseDays,
+    overallStatus
+  };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    LAW_META,
+    CAP_THRESHOLD_CENTAVOS,
+    MAX_PHP_CENTAVOS,
+    MAX_ADVANCE_MONTHS,
+    MAX_DEPOSIT_MONTHS,
+    CAP_RATES,
+    toCentavos,
+    clampCentavos,
+    parseUtcDate,
+    daysBetweenUtc,
+    isLawReviewDue,
+    normalizeConfig,
+    evaluateRentControl
+  };
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const stateKey = 'ph-rent-control.state.v1';
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const undoBtn = el('undoBtn');
+
+const SAMPLE_SCENARIOS = Object.freeze({
+  violation: {
+    capYear: '2026',
+    occupancy: 'existing',
+    unitType: 'residential',
+    currentCentavos: 850_000,
+    proposedCentavos: 880_000,
+    demandedAdvanceCentavos: 1_700_000,
+    demandedDepositCentavos: 1_700_000,
+    bankInterestCentavos: 0,
+    deductionsCentavos: 0
+  },
+  compliant: {
+    capYear: '2026',
+    occupancy: 'existing',
+    unitType: 'residential',
+    currentCentavos: 800_000,
+    proposedCentavos: 808_000,
+    demandedAdvanceCentavos: 808_000,
+    demandedDepositCentavos: 1_616_000,
+    bankInterestCentavos: 0,
+    deductionsCentavos: 0
+  },
+  exempt: {
+    capYear: '2026',
+    occupancy: 'existing',
+    unitType: 'residential',
+    currentCentavos: 1_500_000,
+    proposedCentavos: 1_650_000,
+    demandedAdvanceCentavos: 3_300_000,
+    demandedDepositCentavos: 3_300_000,
+    bankInterestCentavos: 0,
+    deductionsCentavos: 0
+  },
+  blank: {
+    capYear: '2026',
+    occupancy: 'existing',
+    unitType: 'residential',
+    currentCentavos: 0,
+    proposedCentavos: 0,
+    demandedAdvanceCentavos: 0,
+    demandedDepositCentavos: 0,
+    bankInterestCentavos: 0,
+    deductionsCentavos: 0,
+    leaseStart: '',
+    leaseEnd: '',
+    tenantName: '',
+    landlordName: '',
+    unitAddress: ''
+  }
+});
+
+const PRESET_BTN_IDS = Object.freeze({
+  violation: 'presetViolation',
+  compliant: 'presetCompliant',
+  exempt: 'presetExempt'
+});
+
+let state = loadState();
+let lastUndoSnapshot = null;
+let toastTimer = 0;
+let activeTab = 'check';
+let activePreset = detectActivePreset(state);
+
+function detectActivePreset(cfg) {
+  for (const key of ['violation', 'compliant', 'exempt']) {
+    const s = SAMPLE_SCENARIOS[key];
+    if (
+      cfg.capYear === s.capYear &&
+      cfg.occupancy === s.occupancy &&
+      cfg.unitType === s.unitType &&
+      cfg.currentCentavos === s.currentCentavos &&
+      cfg.proposedCentavos === s.proposedCentavos &&
+      cfg.demandedAdvanceCentavos === s.demandedAdvanceCentavos &&
+      cfg.demandedDepositCentavos === s.demandedDepositCentavos &&
+      cfg.bankInterestCentavos === s.bankInterestCentavos &&
+      cfg.deductionsCentavos === s.deductionsCentavos
+    ) {
+      return key;
+    }
+  }
+  return '';
+}
+
+function formatPhp(centavos) {
+  const pesos = (centavos || 0) / 100;
+  return '₱' + pesos.toLocaleString('en-PH', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function formatInputPesos(centavos) {
+  if (!centavos) return '';
+  const pesos = centavos / 100;
+  return Number.isInteger(pesos) ? String(pesos) : pesos.toFixed(2);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('archive:ph-rent-control:v001:' + stateKey);
+    if (!raw) return normalizeConfig(SAMPLE_SCENARIOS.violation);
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return normalizeConfig(SAMPLE_SCENARIOS.violation);
+    return normalizeConfig(parsed);
+  } catch {
+    return normalizeConfig(SAMPLE_SCENARIOS.violation);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('archive:ph-rent-control:v001:' + stateKey, JSON.stringify({ ...state, schemaVersion: 1 }));
+  } catch {
+    // Ignore storage quota or private mode restrictions cleanly.
+  }
+}
+
+function showToast(message, options = {}) {
+  if (!toast || !toastText) return;
+  const durationMs = options.durationMs ?? 2000;
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  if (options.canUndo && undoBtn) {
+    undoBtn.hidden = false;
+  } else if (undoBtn) {
+    undoBtn.hidden = true;
+  }
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+    if (undoBtn) undoBtn.hidden = true;
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  }, durationMs);
+}
+
+function translate() {
+  const code = detectLanguage(navigator.languages, navigator.language);
+  const t = messages[code] || messages.en;
+  document.documentElement.lang = code;
+  document.documentElement.dir = 'ltr';
+  el('help').setAttribute('aria-label', t.help);
+  el('close').setAttribute('aria-label', t.close);
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (Object.hasOwn(t, key)) node.textContent = t[key];
+  }
+  const moreApps = el('moreApps');
+  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : 'v001';
+    const params = new URLSearchParams({ app: 'ph-rent-control', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+}
+
+function syncInputsFromState() {
+  el('currentRent').value = formatInputPesos(state.currentCentavos);
+  el('proposedRent').value = formatInputPesos(state.proposedCentavos);
+  el('demandedAdvance').value = formatInputPesos(state.demandedAdvanceCentavos);
+  el('demandedDeposit').value = formatInputPesos(state.demandedDepositCentavos);
+  el('bankInterest').value = formatInputPesos(state.bankInterestCentavos);
+  el('deductions').value = formatInputPesos(state.deductionsCentavos);
+  el('leaseStart').value = state.leaseStart || '';
+  el('leaseEnd').value = state.leaseEnd || '';
+  el('tenantName').value = state.tenantName || '';
+  el('landlordName').value = state.landlordName || '';
+  el('unitAddress').value = state.unitAddress || '';
+  el('occupancy').value = state.occupancy;
+  el('unitType').value = state.unitType;
+  el('year2026').setAttribute('aria-pressed', String(state.capYear === '2026'));
+  el('year2025').setAttribute('aria-pressed', String(state.capYear === '2025'));
+}
+
+function setBoxTone(node, tone) {
+  node.classList.remove('is-danger', 'is-ok');
+  if (tone) node.classList.add(tone);
+}
+
+function setBadgeTone(node, tone, label) {
+  node.classList.remove('is-ok', 'is-danger', 'is-warn');
+  node.classList.add(tone);
+  node.textContent = label;
+}
+
+function buildTextSummary(ev) {
+  const cfg = ev.config;
+  const lines = [
+    `PH Rent Control & Deposit Check (${LAW_META.taxYear})`,
+    `Verdict: ${el('verdictTitle').textContent} — ${el('verdictSummary').textContent}`,
+    `Current Rent: ${formatPhp(cfg.currentCentavos)} | Proposed Rent: ${formatPhp(cfg.proposedCentavos)}`,
+    `Cap Period: ${cfg.capYear} (max +${ev.cap.pct.toFixed(1)}%) | Max Legal Rent: ${ev.isHikeCovered ? formatPhp(ev.maxLegalRentCentavos) : 'Not capped'}`,
+    `Rent Excess: ${formatPhp(ev.rentExcessCentavos)}/mo (${formatPhp(ev.annualRentExcessCentavos)}/yr)`,
+    `Upfront Demanded: ${formatPhp(cfg.demandedAdvanceCentavos)} adv + ${formatPhp(cfg.demandedDepositCentavos)} dep = ${formatPhp(ev.demandedUpfrontCentavos)}`,
+    `Legal Max Upfront (1 adv + 2 dep): ${ev.isDepositCovered ? formatPhp(ev.maxUpfrontCentavos) : 'Not capped (exempt)'} | Overcharge: ${formatPhp(ev.upfrontExcessCentavos)}`,
+    `Reference: RA 9653 (extended by RA 11571) & NHSB Res. No. 2024-01 (${LAW_META.authority}). For local estimation reference only — not formal legal advice.`
+  ];
+  return lines.join('\n');
+}
+
+function escapeCsvCell(value) {
+  const raw = String(value ?? '');
+  const guarded = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return `"${guarded.replaceAll('"', '""')}"`;
+}
+
+function exportCsv(ev) {
+  const cfg = ev.config;
+  const rows = [
+    ['Field', 'Value', 'Legal Reference'],
+    ['Region', LAW_META.region, LAW_META.authority],
+    ['Cap Period', `${cfg.capYear} (${ev.cap.pct.toFixed(1)}%)`, 'NHSB Res. No. 2024-01'],
+    ['Verdict', el('verdictTitle').textContent, 'RA 9653'],
+    ['Current Monthly Rent (PHP)', (cfg.currentCentavos / 100).toFixed(2), 'Threshold <= 10,000.00'],
+    ['Proposed Monthly Rent (PHP)', (cfg.proposedCentavos / 100).toFixed(2), ''],
+    ['Max Legal Monthly Rent (PHP)', ev.isHikeCovered ? (ev.maxLegalRentCentavos / 100).toFixed(2) : 'N/A (Exempt)', 'NHSB Res. No. 2024-01'],
+    ['Monthly Rent Excess (PHP)', (ev.rentExcessCentavos / 100).toFixed(2), ''],
+    ['Demanded Advance Rent (PHP)', (cfg.demandedAdvanceCentavos / 100).toFixed(2), 'RA 9653 Sec. 7 (max 1 mo)'],
+    ['Demanded Security Deposit (PHP)', (cfg.demandedDepositCentavos / 100).toFixed(2), 'RA 9653 Sec. 7 (max 2 mo)'],
+    ['Legal Max Upfront Total (PHP)', ev.isDepositCovered ? (ev.maxUpfrontCentavos / 100).toFixed(2) : 'N/A (Exempt)', '1 mo adv + 2 mo dep'],
+    ['Upfront Overcharge (PHP)', (ev.upfrontExcessCentavos / 100).toFixed(2), ''],
+    ['Estimated Net Deposit Refund (PHP)', (ev.netRefundCentavos / 100).toFixed(2), 'Deposit + interest - verified deductions'],
+    ['Disclaimer', 'For local estimation reference only; not formal legal advice.', LAW_META.officialUrl]
+  ];
+  const csv = '\uFEFF' + rows.map(r => r.map(escapeCsvCell).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.setAttribute('href', url);
+  a.setAttribute('download', `ph-rent-control-${cfg.capYear}.csv`);
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(messages.en.toastCsv);
+}
+
+function renderReviewBanner() {
+  const banner = el('lawReviewBanner');
+  if (!banner) return;
+  const due = isLawReviewDue(new Date());
+  banner.hidden = !due;
+}
+
+function renderPrintMeta(ev) {
+  const cfg = ev.config;
+  el('printDateLine').textContent = `Generated locally on ${new Date().toISOString().slice(0, 10)} · Cap period ${cfg.capYear} (+${ev.cap.pct.toFixed(1)}%)`;
+  const hasParty = Boolean(cfg.tenantName || cfg.landlordName || cfg.unitAddress || (cfg.leaseStart && cfg.leaseEnd));
+  const partyBlock = el('printPartyBlock');
+  partyBlock.hidden = !hasParty;
+  el('printPartyTenant').textContent = cfg.tenantName ? `Tenant: ${cfg.tenantName}` : '';
+  el('printPartyLandlord').textContent = cfg.landlordName ? `Landlord: ${cfg.landlordName}` : '';
+  el('printPartyUnit').textContent = cfg.unitAddress ? `Unit: ${cfg.unitAddress}` : '';
+  el('printPartyLease').textContent = (cfg.leaseStart && cfg.leaseEnd)
+    ? `Lease: ${cfg.leaseStart} to ${cfg.leaseEnd}${ev.leaseDays !== null ? ` (${ev.leaseDays} days)` : ''}`
+    : '';
+}
+
+function render() {
+  const t = messages.en;
+  const ev = evaluateRentControl(state);
+  const cfg = ev.config;
+
+  renderReviewBanner();
+  renderPrintMeta(ev);
+
+  // Preset active highlight
+  for (const [key, id] of Object.entries(PRESET_BTN_IDS)) {
+    el(id).classList.toggle('is-active', activePreset === key);
+  }
+
+  // Overall status & ruling
+  let badgeTone = 'is-ok';
+  let badgeLabel = t.statusCompliant;
+  let summary = '';
+
+  if (ev.overallStatus === 'incomplete') {
+    badgeTone = 'is-warn';
+    badgeLabel = t.statusIncomplete;
+    summary = 'Enter the current monthly rent (₱) to evaluate RA 9653 coverage, annual hike limits, and 1+2 deposit caps.';
+  } else if (ev.overallStatus === 'exempt') {
+    badgeTone = 'is-warn';
+    badgeLabel = t.statusExempt;
+    summary = !ev.isUnitTypeCovered
+      ? 'Commercial spaces, hotels, and motels are exempt from RA 9653 residential rent control and deposit caps.'
+      : `Current rent (${formatPhp(cfg.currentCentavos)}) exceeds the ₱10,000.00/mo statutory threshold — exempt from RA 9653 caps.`;
+  } else if (ev.overallStatus === 'violation') {
+    badgeTone = 'is-danger';
+    badgeLabel = t.statusViolation;
+    const issues = [];
+    if (!ev.isRentCompliant) issues.push(`rent increase exceeds +${ev.cap.pct.toFixed(1)}% cap by ${formatPhp(ev.rentExcessCentavos)}/mo`);
+    if (!ev.isAdvanceCompliant) issues.push(`advance rent exceeds 1-month limit by ${formatPhp(ev.advanceExcessCentavos)}`);
+    if (!ev.isDepositCompliant) issues.push(`security deposit exceeds 2-month limit by ${formatPhp(ev.depositExcessCentavos)}`);
+    summary = 'Covered residential unit (≤ ₱10,000/mo): ' + issues.join('; ') + '.';
+  } else {
+    badgeTone = 'is-ok';
+    badgeLabel = t.statusCompliant;
+    summary = ev.isHikeCovered
+      ? `Covered unit (≤ ₱10,000/mo): proposed rent and upfront 1+2 payments are within ${cfg.capYear} RA 9653 limits.`
+      : 'Covered residential unit (new tenant on vacant unit): initial rent is market-set, and upfront payments comply with the 1-mo advance + 2-mo deposit limit.';
+  }
+
+  el('verdictTitle').textContent = badgeLabel;
+  setBadgeTone(el('statusBadge'), badgeTone, badgeLabel);
+  el('verdictSummary').textContent = summary;
+
+  // Mobile sticky/top live strip
+  setBadgeTone(el('stripBadge'), badgeTone, badgeLabel);
+  if (ev.overallStatus === 'incomplete') {
+    el('stripHeadline').textContent = 'Enter rent';
+    el('stripDetail').textContent = 'RA 9653 applies to residential units ≤ ₱10,000/mo.';
+  } else if (ev.overallStatus === 'exempt') {
+    el('stripHeadline').textContent = 'Not capped';
+    el('stripDetail').textContent = !ev.isUnitTypeCovered
+      ? 'Commercial / short-term accommodation exempt.'
+      : `Rent ${formatPhp(cfg.currentCentavos)} > ₱10,000.00/mo cap threshold.`;
+  } else {
+    el('stripHeadline').textContent = ev.isHikeCovered
+      ? `Max ${formatPhp(ev.maxLegalRentCentavos)}/mo`
+      : `Upfront ≤ ${formatPhp(ev.maxUpfrontCentavos)}`;
+    const totalExcess = ev.rentExcessCentavos + ev.upfrontExcessCentavos;
+    el('stripDetail').textContent = totalExcess > 0
+      ? `Excess: ${formatPhp(ev.rentExcessCentavos)}/mo rent · ${formatPhp(ev.upfrontExcessCentavos)} upfront`
+      : `Legal upfront max: ${formatPhp(ev.maxUpfrontCentavos)} (1 adv + 2 dep)`;
+  }
+
+  // Rent metrics
+  if (!ev.hasValidCurrent) {
+    el('valMaxRent').textContent = '—';
+    el('subMaxRent').textContent = 'Enter current rent';
+    el('valProposedRent').textContent = formatPhp(cfg.proposedCentavos);
+    el('subProposedRent').textContent = '';
+    el('valRentDiff').textContent = '—';
+    el('subRentDiff').textContent = '';
+    setBoxTone(el('boxRentDiff'), null);
+  } else if (!ev.isDepositCovered) {
+    el('valMaxRent').textContent = 'Uncapped';
+    el('subMaxRent').textContent = 'Exempt from RA 9653';
+    el('valProposedRent').textContent = formatPhp(cfg.proposedCentavos);
+    el('subProposedRent').textContent = `${ev.actualIncreasePct >= 0 ? '+' : ''}${ev.actualIncreasePct.toFixed(2)}% vs current`;
+    el('valRentDiff').textContent = 'Exempt';
+    el('subRentDiff').textContent = 'No statutory cap applies';
+    setBoxTone(el('boxRentDiff'), null);
+  } else if (!ev.isHikeCovered) {
+    el('valMaxRent').textContent = 'Market rate';
+    el('subMaxRent').textContent = 'New tenant / vacant unit';
+    el('valProposedRent').textContent = formatPhp(cfg.proposedCentavos);
+    el('subProposedRent').textContent = `${ev.actualIncreasePct >= 0 ? '+' : ''}${ev.actualIncreasePct.toFixed(2)}% vs prior`;
+    el('valRentDiff').textContent = 'Exempt (New Tenant)';
+    el('subRentDiff').textContent = cfg.unitType === 'boarding_dorm'
+      ? 'Boarding/dorm: max 1 increase per calendar year'
+      : 'Deposit & advance 1+2 cap still applies';
+    setBoxTone(el('boxRentDiff'), 'is-ok');
+  } else {
+    el('valMaxRent').textContent = formatPhp(ev.maxLegalRentCentavos);
+    el('subMaxRent').textContent = `${cfg.capYear} cap +${ev.cap.pct.toFixed(1)}% ·\u00A0+${formatPhp(ev.maxIncreaseCentavos)}`;
+    el('valProposedRent').textContent = formatPhp(cfg.proposedCentavos);
+    el('subProposedRent').textContent = `${ev.actualIncreasePct >= 0 ? '+' : ''}${ev.actualIncreasePct.toFixed(2)}% ·\u00A0${ev.actualIncreaseCentavos >= 0 ? '+' : ''}${formatPhp(ev.actualIncreaseCentavos)}`;
+    if (ev.rentExcessCentavos > 0) {
+      el('valRentDiff').textContent = '+' + formatPhp(ev.rentExcessCentavos) + '/mo';
+      el('subRentDiff').textContent = `Exceeds ${cfg.capYear} cap (${formatPhp(ev.annualRentExcessCentavos)}/yr)`;
+      setBoxTone(el('boxRentDiff'), 'is-danger');
+    } else {
+      el('valRentDiff').textContent = '₱0.00 (Legal)';
+      el('subRentDiff').textContent = `Within ${cfg.capYear} +${ev.cap.pct.toFixed(1)}% limit`;
+      setBoxTone(el('boxRentDiff'), 'is-ok');
+    }
+  }
+
+  // Upfront deposit & advance metrics
+  if (!ev.hasValidCurrent) {
+    el('valMaxUpfront').textContent = '—';
+    el('subMaxUpfront').textContent = '1 mo adv + 2 mo dep';
+    el('valDemandedUpfront').textContent = formatPhp(ev.demandedUpfrontCentavos);
+    el('subDemandedUpfront').textContent = `${formatPhp(cfg.demandedAdvanceCentavos)} + ${formatPhp(cfg.demandedDepositCentavos)}`;
+    el('valUpfrontDiff').textContent = '—';
+    el('subUpfrontDiff').textContent = '';
+    setBoxTone(el('boxUpfrontDiff'), null);
+  } else if (!ev.isDepositCovered) {
+    el('valMaxUpfront').textContent = 'Uncapped';
+    el('subMaxUpfront').textContent = 'Exempt (> ₱10k / type)';
+    el('valDemandedUpfront').textContent = formatPhp(ev.demandedUpfrontCentavos);
+    el('subDemandedUpfront').textContent = `${formatPhp(cfg.demandedAdvanceCentavos)} adv + ${formatPhp(cfg.demandedDepositCentavos)} dep`;
+    el('valUpfrontDiff').textContent = 'Contract-governed';
+    el('subUpfrontDiff').textContent = 'RA 9653 Sec. 7 does not apply';
+    setBoxTone(el('boxUpfrontDiff'), null);
+  } else {
+    el('valMaxUpfront').textContent = formatPhp(ev.maxUpfrontCentavos);
+    el('subMaxUpfront').textContent = `Adv\u00A0≤\u00A0${formatPhp(ev.maxAdvanceCentavos)} · Dep\u00A0≤\u00A0${formatPhp(ev.maxDepositCentavos)}`;
+    el('valDemandedUpfront').textContent = formatPhp(ev.demandedUpfrontCentavos);
+    el('subDemandedUpfront').textContent = `${formatPhp(cfg.demandedAdvanceCentavos)} adv + ${formatPhp(cfg.demandedDepositCentavos)} dep`;
+    if (!ev.isUpfrontCompliant) {
+      const parts = [];
+      if (ev.advanceExcessCentavos > 0) parts.push(`+${formatPhp(ev.advanceExcessCentavos)} excess advance`);
+      if (ev.depositExcessCentavos > 0) parts.push(`+${formatPhp(ev.depositExcessCentavos)} excess deposit`);
+      if (ev.upfrontNetDiffCentavos !== ev.upfrontExcessCentavos && ev.upfrontNetDiffCentavos > 0) {
+        parts.push(`net upfront +${formatPhp(ev.upfrontNetDiffCentavos)}`);
+      }
+      el('valUpfrontDiff').textContent = '+' + formatPhp(ev.upfrontExcessCentavos);
+      el('subUpfrontDiff').textContent = parts.join(' · ');
+      setBoxTone(el('boxUpfrontDiff'), 'is-danger');
+    } else {
+      el('valUpfrontDiff').textContent = '₱0.00 (Legal)';
+      el('subUpfrontDiff').textContent = 'Within 1-mo advance & 2-mo deposit Sec. 7 cap';
+      setBoxTone(el('boxUpfrontDiff'), 'is-ok');
+    }
+  }
+
+  // Move-out refund section
+  const showRefund = cfg.bankInterestCentavos > 0 || cfg.deductionsCentavos > 0 || (cfg.leaseStart && cfg.leaseEnd);
+  el('refundReportBox').hidden = !showRefund;
+  if (showRefund) {
+    el('valNetRefund').textContent = formatPhp(ev.netRefundCentavos);
+    const termStr = ev.leaseDays !== null ? `${ev.leaseDays} days · ` : '';
+    el('subNetRefund').textContent = ev.deductionShortfallCentavos > 0
+      ? `${termStr}Deductions exceed deposit+interest by ${formatPhp(ev.deductionShortfallCentavos)}`
+      : `${termStr}Deposit ${formatPhp(cfg.demandedDepositCentavos)} + interest ${formatPhp(cfg.bankInterestCentavos)} − deductions ${formatPhp(cfg.deductionsCentavos)}`;
+  }
+
+  window.__lastEval = ev;
+}
+
+function setTab(tabName) {
+  activeTab = tabName === 'report' ? 'report' : 'check';
+  const isCheck = activeTab === 'check';
+  el('tabCheck').setAttribute('aria-selected', String(isCheck));
+  el('tabReport').setAttribute('aria-selected', String(!isCheck));
+  el('panelCheck').classList.toggle('is-active', isCheck);
+  el('panelReport').classList.toggle('is-active', !isCheck);
+}
+
+function applyPreset(key) {
+  lastUndoSnapshot = { ...state };
+  activePreset = key;
+  state = normalizeConfig(SAMPLE_SCENARIOS[key]);
+  saveState();
+  syncInputsFromState();
+  render();
+  showToast(key === 'blank' ? messages.en.toastReset : messages.en.toastSample, {
+    canUndo: true,
+    durationMs: 3600
+  });
+}
+
+function bindEvents() {
+  el('version').textContent = RELEASE;
+  el('help').onclick = () => dialog.showModal();
+  el('tabCheck').onclick = () => setTab('check');
+  el('tabReport').onclick = () => setTab('report');
+
+  el('presetViolation').onclick = () => applyPreset('violation');
+  el('presetCompliant').onclick = () => applyPreset('compliant');
+  el('presetExempt').onclick = () => applyPreset('exempt');
+  el('resetBtn').onclick = () => applyPreset('blank');
+
+  undoBtn.onclick = () => {
+    if (!lastUndoSnapshot) return;
+    state = normalizeConfig(lastUndoSnapshot);
+    lastUndoSnapshot = null;
+    activePreset = detectActivePreset(state);
+    saveState();
+    syncInputsFromState();
+    render();
+    showToast(messages.en.toastUndone);
+  };
+
+  const moneyBindings = [
+    ['currentRent', 'currentCentavos'],
+    ['proposedRent', 'proposedCentavos'],
+    ['demandedAdvance', 'demandedAdvanceCentavos'],
+    ['demandedDeposit', 'demandedDepositCentavos'],
+    ['bankInterest', 'bankInterestCentavos'],
+    ['deductions', 'deductionsCentavos']
+  ];
+  for (const [inputId, field] of moneyBindings) {
+    el(inputId).addEventListener('input', e => {
+      activePreset = '';
+      state[field] = toCentavos(e.target.value, 0);
+      saveState();
+      render();
+    });
+  }
+
+  for (const [inputId, field] of [['leaseStart', 'leaseStart'], ['leaseEnd', 'leaseEnd'],
+    ['tenantName', 'tenantName'], ['landlordName', 'landlordName'], ['unitAddress', 'unitAddress']]) {
+    el(inputId).addEventListener('input', e => {
+      state[field] = e.target.value;
+      saveState();
+      render();
+    });
+  }
+
+  el('occupancy').addEventListener('change', e => {
+    state = normalizeConfig({ ...state, occupancy: e.target.value });
+    activePreset = detectActivePreset(state);
+    saveState();
+    render();
+  });
+  el('unitType').addEventListener('change', e => {
+    state = normalizeConfig({ ...state, unitType: e.target.value });
+    activePreset = detectActivePreset(state);
+    saveState();
+    render();
+  });
+
+  // Refund-only display check (not activePreset matching)
+  el('year2026').onclick = () => {
+    activePreset = '';
+    state.capYear = '2026';
+    saveState();
+    syncInputsFromState();
+    render();
+  };
+  el('year2025').onclick = () => {
+    activePreset = '';
+    state.capYear = '2025';
+    saveState();
+    syncInputsFromState();
+    render();
+  };
+
+  for (const btn of document.querySelectorAll('[data-rent]')) {
+    btn.addEventListener('click', () => {
+      activePreset = '';
+      state.currentCentavos = Number(btn.dataset.rent) * 100;
+      if (state.proposedCentavos === 0) state.proposedCentavos = state.currentCentavos;
+      saveState();
+      syncInputsFromState();
+      render();
+    });
+  }
+
+  for (const btn of document.querySelectorAll('[data-hike]')) {
+    btn.addEventListener('click', () => {
+      activePreset = '';
+      const pct = Number(btn.dataset.hike);
+      const bps = Math.round(pct * 100);
+      state.proposedCentavos = state.currentCentavos + Math.floor((state.currentCentavos * bps) / 10_000);
+      saveState();
+      syncInputsFromState();
+      render();
+    });
+  }
+
+  for (const btn of document.querySelectorAll('[data-adv-mo]')) {
+    btn.addEventListener('click', () => {
+      activePreset = '';
+      const mo = Number(btn.dataset.advMo);
+      const basis = state.proposedCentavos || state.currentCentavos;
+      state.demandedAdvanceCentavos = basis * mo;
+      saveState();
+      syncInputsFromState();
+      render();
+    });
+  }
+
+  for (const btn of document.querySelectorAll('[data-dep-mo]')) {
+    btn.addEventListener('click', () => {
+      activePreset = '';
+      const mo = Number(btn.dataset.depMo);
+      const basis = state.proposedCentavos || state.currentCentavos;
+      state.demandedDepositCentavos = basis * mo;
+      saveState();
+      syncInputsFromState();
+      render();
+    });
+  }
+
+  el('printBtn').onclick = () => {
+    if (typeof window.print === 'function') window.print();
+  };
+
+  el('copyBtn').onclick = async () => {
+    const ev = window.__lastEval || evaluateRentControl(state);
+    const text = buildTextSummary(ev);
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(messages.en.toastCopied);
+        return;
+      } catch {}
+    }
+    try {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      showToast(ok ? messages.en.toastCopied : messages.en.shareFailed);
+    } catch {
+      showToast(messages.en.shareFailed);
+    }
+  };
+
+  el('csvBtn').onclick = () => {
+    const ev = window.__lastEval || evaluateRentControl(state);
+    exportCsv(ev);
+  };
+
+  const shareBtn = el('share');
+  if (shareBtn) {
+    shareBtn.onclick = async () => {
+      const t = messages.en;
+      const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+      const title = document.title;
+      const summary = url ? `${title} — ${url}` : title;
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share(url ? { title, text: title, url } : { title, text: title });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(summary);
+          showToast(t.shareCopied);
+          return;
+        } catch {}
+      }
+      try {
+        const area = document.createElement('textarea');
+        area.value = summary;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        showToast(ok ? t.shareCopied : t.shareFailed);
+      } catch {
+        showToast(t.shareFailed);
+      }
+    };
+  }
+}
+
+translate();
+syncInputsFromState();
+bindEvents();
+render();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'ph-rent-control-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
