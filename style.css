@@ -848,6 +848,8 @@ dialog footer {
 @media print {
   @page { size: A4; margin: 14mm; }
 
+  [hidden] { display: none !important; }
+
   body {
     padding: 0;
     background: #fff;
@@ -936,3 +938,14 @@ dialog footer {
     color: #111 !important;
   }
 }
+
+/* calculator-kit:mobile-tap-floor:start */
+@media screen and (max-width: 960px) {
+  .mini-chip,
+  #undoBtn,
+  .opt-details summary {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+/* calculator-kit:mobile-tap-floor:end */

@@ -184,7 +184,8 @@ test('one portable file with same version and full license', () => {
   assert.doesNotMatch(staticHtml, /google-site-verification/i);
   assert.doesNotMatch(html, /goatcounter/i);
   assert.match(html, /id="moreApps" href="https:\/\/peterkuo\.github\.io\/webApps\/" target="_blank" rel="noopener noreferrer"/);
-  assert.match(html, /id="feedback" href="https:\/\/peterkuo\.github\.io\/webApps\/feedback\/\?app=ph-rent-control&amp;v=v001&amp;lang=en"/);
+  const feedbackRelease = read('version.js').match(/const RELEASE = '(v\d{3,})';/)[1];
+  assert.ok(html.includes('id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ph-rent-control&amp;v=' + feedbackRelease + '&amp;lang=en"'));
   const indexHtml = read('index.html');
   const fbVerMatch = /https:\/\/peterkuo\.github\.io\/webApps\/feedback\/\?[^"'<>]*?(?:\?|&amp;|&)v=(v\d{3,})/.exec(indexHtml);
   if (fbVerMatch) assert.equal(fbVerMatch[1], release, 'feedback ?v= must match version.js (R142)');
@@ -493,4 +494,262 @@ test('interactive controls with ids in index.html are wired in scripts', () => {
     const wired = new RegExp(`(['"\`#])${escaped}\\b`).test(scripts);
     assert.ok(wired, `Orphan <${tag} id="${id}"> in index.html is never referenced by any script`);
   }
+});
+
+test('calculator-kit 3-way differential (>= 2,000 cases), properties, and metamorphic checks', () => {
+  const req = createRequire(import.meta.url);
+  const legacy = req('./legacy-calc-baseline.cjs');
+  const ck = req('../calc-kit.js');
+  const desc = req('../calc-descriptor.js');
+  const oracleDoc = JSON.parse(read('tools/oracles/index.json'));
+  const lockDoc = JSON.parse(read('tools/calculator-kit/calculator-kit.lock.json'));
+  assert.equal(lockDoc.schemaVersion, '1.0.0');
+  assert.equal(desc.id, 'ph-rent-control');
+
+  const engine = ck.createCalculatorEngine(desc);
+
+  // 1. All independent Oracles pass against raw calculator-kit engine AND calc.js wrapper
+  for (const oc of oracleDoc.cases) {
+    const res = engine.evaluate(oc.input, { evaluationDate: oc.evaluationDate });
+    assert.equal(res.actionsAllowed, true, `Oracle ${oc.id} failed evaluation`);
+    for (const [k, want] of Object.entries(oc.expected)) {
+      const got = res.snapshot.outputs[k];
+      assert.equal(typeof got === 'bigint' ? got.toString() : got, typeof want === 'number' ? String(want) : want, `Oracle ${oc.id}.${k}`);
+    }
+  }
+
+  // Deterministic PRNG (Mulberry32)
+  let seed = 20270101 >>> 0;
+  const nextU32 = () => {
+    seed = (seed + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return (t ^ (t >>> 14)) >>> 0;
+  };
+  const randInt = (lo, hi) => lo + (nextU32() % (hi - lo + 1));
+  const pick = arr => arr[nextU32() % arr.length];
+
+  const cases = [];
+  // Representative normal scenarios (300)
+  for (let i = 0; i < 300; i++) {
+    const cur = randInt(1000, 10000) * 100;
+    const prop = cur + randInt(-200, 1500) * 100;
+    cases.push({
+      capYear: i % 2 === 0 ? '2026' : '2025',
+      occupancy: i % 5 === 0 ? 'new_tenant' : 'existing',
+      unitType: pick(['residential', 'boarding_dorm', 'commercial_shortterm']),
+      currentCentavos: cur,
+      proposedCentavos: Math.max(0, prop),
+      demandedAdvanceCentavos: randInt(0, 3) * Math.max(10000, prop),
+      demandedDepositCentavos: randInt(0, 4) * Math.max(10000, prop),
+      bankInterestCentavos: i % 4 === 0 ? randInt(0, 50000) : 0,
+      deductionsCentavos: i % 4 === 0 ? randInt(0, 500000) : 0
+    });
+  }
+  // Exact statutory boundaries (500)
+  const edgeRents = [0, 1, 99, 100, 500000, 800000, 850000, 850050, 850300, 999999, 1000000, 1000001, 1500000, 100000000];
+  const datePairs = [
+    ['', ''], ['2025-01-01', '2026-01-01'], ['2024-02-01', '2024-03-01'],
+    ['2026-06-15', '2026-06-15'], ['2026-05-01', '2026-04-01'], ['2026-02-29', '2026-03-01']
+  ];
+  for (let i = 0; i < 500; i++) {
+    const cur = pick(edgeRents);
+    const bps = i % 2 === 0 ? 100 : 230;
+    const capFloor = Math.floor((cur * bps) / 10_000);
+    const propOffset = pick([-100, -1, 0, 1, 2, 100, 50000]);
+    const prop = Math.max(0, Math.min(100_000_000, cur + capFloor + propOffset));
+    const [leaseStart, leaseEnd] = pick(datePairs);
+    cases.push({
+      capYear: i % 2 === 0 ? '2026' : '2025',
+      occupancy: pick(['existing', 'new_tenant']),
+      unitType: pick(['residential', 'boarding_dorm', 'commercial_shortterm']),
+      currentCentavos: cur,
+      proposedCentavos: prop,
+      demandedAdvanceCentavos: Math.max(0, Math.min(100_000_000, prop + pick([-1, 0, 1, prop]))),
+      demandedDepositCentavos: Math.max(0, Math.min(100_000_000, prop * 2 + pick([-1, 0, 1]))),
+      bankInterestCentavos: pick([0, 1, 12550]),
+      deductionsCentavos: pick([0, 1, 35000, 5_000_000]),
+      leaseStart,
+      leaseEnd
+    });
+  }
+  // Seeded random legal values (600)
+  for (let i = 0; i < 600; i++) {
+    cases.push({
+      capYear: pick(['2026', '2025']),
+      occupancy: pick(['existing', 'new_tenant']),
+      unitType: pick(['residential', 'boarding_dorm', 'commercial_shortterm']),
+      currentCentavos: randInt(0, 2_500_000),
+      proposedCentavos: randInt(0, 3_000_000),
+      demandedAdvanceCentavos: randInt(0, 5_000_000),
+      demandedDepositCentavos: randInt(0, 6_000_000),
+      bankInterestCentavos: randInt(0, 200_000),
+      deductionsCentavos: randInt(0, 3_000_000)
+    });
+  }
+  // Empty / extreme / invalid normalization values (300)
+  for (let i = 0; i < 300; i++) {
+    cases.push({
+      capYear: pick(['2026', '2025', '2027', '', null]),
+      occupancy: pick(['existing', 'new_tenant', 'bogus', null]),
+      unitType: pick(['residential', 'boarding_dorm', 'commercial_shortterm', 'other']),
+      currentCentavos: pick([0, -5, NaN, 100_000_000, 150_000_000, randInt(1, 1000)]),
+      proposedCentavos: pick([0, -1, 100_000_000, randInt(0, 2000)]),
+      demandedAdvanceCentavos: pick([0, 100_000_000, randInt(0, 5000)]),
+      demandedDepositCentavos: pick([0, 100_000_000, randInt(0, 5000)]),
+      bankInterestCentavos: pick([0, -10, 100_000_000]),
+      deductionsCentavos: pick([0, -10, 100_000_000]),
+      tenantName: i % 3 === 0 ? 'Juan Dela Cruz' : '',
+      landlordName: i % 3 === 0 ? 'Maria Santos' : '',
+      unitAddress: i % 3 === 0 ? 'Unit 2B, Makati' : ''
+    });
+  }
+  // Conservation & historical regressions (400)
+  for (let i = 0; i < 400; i++) {
+    const cur = i < 100 ? 850_000 : randInt(100_000, 1_000_000);
+    const prop = i < 100 ? 880_000 : randInt(100_000, 1_200_000);
+    cases.push({
+      capYear: i % 2 === 0 ? '2026' : '2025',
+      occupancy: i % 3 === 0 ? 'new_tenant' : 'existing',
+      unitType: 'residential',
+      currentCentavos: cur,
+      proposedCentavos: prop,
+      demandedAdvanceCentavos: i < 50 ? 1_700_000 : randInt(0, 2_500_000),
+      demandedDepositCentavos: i < 50 ? 1_700_000 : randInt(0, 3_000_000),
+      bankInterestCentavos: randInt(0, 10_000),
+      deductionsCentavos: randInt(0, 50_000)
+    });
+  }
+  assert.ok(cases.length >= 2000, 'Expected >= 2,000 differential test cases');
+
+  for (let i = 0; i < cases.length; i++) {
+    const c = cases[i];
+    const oldRes = legacy.evaluateRentControl(c);
+    const newRes = calc.evaluateRentControl(c);
+    assert.deepEqual(newRes, oldRes, `Differential mismatch at case ${i}: ${JSON.stringify(c)}`);
+
+    // Conservation invariants
+    if (newRes.isHikeCovered) {
+      assert.equal(newRes.maxLegalRentCentavos, newRes.config.currentCentavos + newRes.maxIncreaseCentavos);
+      assert.ok(newRes.maxIncreaseCentavos * 10_000 <= newRes.config.currentCentavos * newRes.cap.bps, 'Cap floor breached');
+    }
+    assert.equal(newRes.maxUpfrontCentavos, newRes.maxAdvanceCentavos + newRes.maxDepositCentavos);
+    assert.equal(newRes.demandedUpfrontCentavos, newRes.config.demandedAdvanceCentavos + newRes.config.demandedDepositCentavos);
+    assert.equal(newRes.upfrontExcessCentavos, newRes.advanceExcessCentavos + newRes.depositExcessCentavos);
+    assert.equal(newRes.annualRentExcessCentavos, newRes.rentExcessCentavos * 12);
+    assert.equal(newRes.grossDepositPoolCentavos, newRes.config.demandedDepositCentavos + newRes.config.bankInterestCentavos);
+    assert.equal(newRes.netRefundCentavos - newRes.deductionShortfallCentavos, newRes.grossDepositPoolCentavos - newRes.config.deductionsCentavos);
+  }
+
+  // Metamorphic checks
+  const base = { capYear: '2026', occupancy: 'existing', unitType: 'residential', currentCentavos: 850_000, proposedCentavos: 880_000, demandedAdvanceCentavos: 1_700_000, demandedDepositCentavos: 1_700_000, bankInterestCentavos: 0, deductionsCentavos: 0 };
+  const baseOut = calc.evaluateRentControl(base);
+  const withNames = calc.evaluateRentControl({ ...base, tenantName: 'A', landlordName: 'B', unitAddress: 'C' });
+  assert.equal(withNames.maxLegalRentCentavos, baseOut.maxLegalRentCentavos);
+  assert.equal(withNames.upfrontExcessCentavos, baseOut.upfrontExcessCentavos);
+  assert.equal(withNames.overallStatus, baseOut.overallStatus);
+  const exemptFlip = calc.evaluateRentControl({ ...base, currentCentavos: 1_000_001 });
+  assert.equal(exemptFlip.overallStatus, 'exempt');
+  assert.equal(exemptFlip.isHikeCovered, false);
+  assert.equal(exemptFlip.isDepositCovered, false);
+
+  // Strict toCentavos parsing checks
+  assert.equal(calc.toCentavos('8,500.50'), 850_050);
+  assert.equal(calc.toCentavos('８５００'), 850_000);
+  assert.equal(calc.toCentavos('1,23', -1), -1);
+  assert.equal(calc.toCentavos('-500', -1), -1);
+  assert.equal(calc.toCentavos('8500.123', -1), -1);
+  assert.equal(calc.toCentavos('1e4', -1), -1);
+  assert.equal(calc.toCentavos('1500000'), 100_000_000);
+});
+
+test('mutation guards catch ceiling, floor, Sec.7 split, stale-year, and sign faults', () => {
+  const ck = createRequire(import.meta.url)('../calc-kit.js');
+  const desc = createRequire(import.meta.url)('../calc-descriptor.js');
+  const cloneAndRun = mutateFn => {
+    const m = structuredClone(desc);
+    mutateFn(m);
+    const eng = ck.createCalculatorEngine(m);
+    return (input, evaluationDate = '2026-06-01') => eng.evaluate(input, { evaluationDate });
+  };
+  const baseIn = { capYear: '2026', occupancy: 'existing', unitType: 'residential', currentRent: '10000.00', proposedRent: '10100.00', demandedAdvance: '10100.00', demandedDeposit: '20200.00', bankInterest: '0.00', deductions: '0.00' };
+
+  // M1: Ceiling <= mutated to <
+  const mCeiling = cloneAndRun(d => { d.nodes.find(n => n.id === 'withinCeiling').op = 'logic.lt'; });
+  assert.equal(mCeiling(baseIn).snapshot.outputs.isAmountCovered, false);
+  assert.equal(ck.createCalculatorEngine(desc).evaluate(baseIn, { evaluationDate: '2026-06-01' }).snapshot.outputs.isAmountCovered, true);
+
+  // M2: FLOOR mutated to HALF_UP (caught at PHP 8,503.00 @ 2.3%)
+  const mFloor = cloneAndRun(d => { d.nodes.find(n => n.id === 'rawMaxIncrease').rounding = 'HALF_UP'; });
+  const in2025 = { ...baseIn, capYear: '2025', currentRent: '8503.00', proposedRent: '8698.57', demandedAdvance: '8698.56', demandedDeposit: '17397.12' };
+  assert.equal(mFloor(in2025, '2025-06-01').snapshot.outputs.maxIncreaseCentavos, 19557n);
+  assert.equal(ck.createCalculatorEngine(desc).evaluate(in2025, { evaluationDate: '2025-06-01' }).snapshot.outputs.maxIncreaseCentavos, 19556n);
+
+  // M3: Stale-year fallback check (2027-01-01 must refuse evaluation)
+  const out2027 = ck.createCalculatorEngine(desc).evaluate(baseIn, { evaluationDate: '2027-01-01' });
+  assert.equal(out2027.actionsAllowed, false);
+  assert.equal(out2027.reason, 'date-outside-all-rulesets');
+
+  // M4: Negative amount rejected
+  const negOut = ck.createCalculatorEngine(desc).evaluate({ ...baseIn, currentRent: '-500.00' }, { evaluationDate: '2026-06-01' });
+  assert.equal(negOut.actionsAllowed, false);
+
+  // M5: PH-RENT-CONTROL-P3-001 badge label must differ from verdictTitle
+  const appCode = read('app.js');
+  assert.match(appCode, /setBadgeTone\(el\('statusBadge'\),\s*badgeTone,\s*ev\.overallStatus === 'incomplete' \? 'Input required' : 'Rent check'\);/);
+});
+
+test('storage key ph-rent-control.state.v1 lossless migration and bidirectional rollback drill', () => {
+  const key = 'ph-rent-control.state.v1';
+  const store = new Map();
+  const mockStorage = {
+    getItem: k => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v))
+  };
+
+  // Seed legacy v001 state
+  const legacySeed = {
+    capYear: '2025',
+    occupancy: 'existing',
+    unitType: 'boarding_dorm',
+    currentCentavos: 750_000,
+    proposedCentavos: 765_000,
+    demandedAdvanceCentavos: 765_000,
+    demandedDepositCentavos: 1_530_000,
+    bankInterestCentavos: 0,
+    deductionsCentavos: 0,
+    leaseStart: '2025-01-01',
+    leaseEnd: '2025-12-31',
+    tenantName: 'Test Tenant',
+    landlordName: 'Test Landlord',
+    unitAddress: 'Quezon City',
+    schemaVersion: 1
+  };
+  mockStorage.setItem(key, JSON.stringify(legacySeed));
+
+  // Upgrade read via new normalizeConfig (same key)
+  const upgraded = calc.normalizeConfig(JSON.parse(mockStorage.getItem(key)));
+  assert.equal(upgraded.currentCentavos, 750_000);
+  assert.equal(upgraded.unitType, 'boarding_dorm');
+  assert.equal(upgraded.tenantName, 'Test Tenant');
+
+  // Edit in v002 (new engine) & save back to same key
+  const edited = calc.normalizeConfig({ ...upgraded, bankInterestCentavos: 25_000, deductionsCentavos: 10_000 });
+  mockStorage.setItem(key, JSON.stringify({ ...edited, schemaVersion: 1 }));
+
+  // Simulated rollback to legacy v001 normalizeConfig
+  const legacyBaseline = createRequire(import.meta.url)('./legacy-calc-baseline.cjs');
+  const rolledBack = legacyBaseline.normalizeConfig(JSON.parse(mockStorage.getItem(key)));
+  assert.equal(rolledBack.bankInterestCentavos, 25_000);
+  assert.equal(rolledBack.deductionsCentavos, 10_000);
+  assert.equal(rolledBack.tenantName, 'Test Tenant');
+  assert.equal(rolledBack.capYear, '2025');
+
+  // Re-upgrade check & corrupt payload fallback
+  const reupgraded = calc.normalizeConfig(rolledBack);
+  assert.deepEqual(reupgraded, edited);
+  mockStorage.setItem(key, '{bad json');
+  let safeFallback;
+  try { JSON.parse(mockStorage.getItem(key)); } catch { safeFallback = calc.normalizeConfig({}); }
+  assert.equal(safeFallback.currentCentavos, 850_000);
 });

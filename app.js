@@ -317,7 +317,7 @@ function render() {
   }
 
   el('verdictTitle').textContent = badgeLabel;
-  setBadgeTone(el('statusBadge'), badgeTone, badgeLabel);
+  setBadgeTone(el('statusBadge'), badgeTone, ev.overallStatus === 'incomplete' ? 'Input required' : 'Rent check');
   el('verdictSummary').textContent = summary;
 
   // Mobile sticky/top live strip

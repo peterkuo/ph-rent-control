@@ -1,0 +1,666 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ph-rent-control",
+  "cases": [
+    {
+      "id": "PH-SPOT-01-8000-SAME",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "ph-ra9653-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "RA-9653",
+        "NHSB-Res-2024-01",
+        "LAW-SPEC-Case-1"
+      ],
+      "input": {
+        "capYear": "2026",
+        "occupancy": "existing",
+        "unitType": "residential",
+        "currentRent": "8000.00",
+        "proposedRent": "8080.00",
+        "demandedAdvance": "8080.00",
+        "demandedDeposit": "16160.00",
+        "bankInterest": "0.00",
+        "deductions": "0.00"
+      },
+      "expected": {
+        "isAmountCovered": true,
+        "isHikeCovered": true,
+        "maxIncreaseCentavos": "8000",
+        "maxLegalRentCentavos": "808000",
+        "rentExcessCentavos": "0",
+        "isRentCompliant": true,
+        "maxAdvanceCentavos": "808000",
+        "maxDepositCentavos": "1616000",
+        "maxUpfrontCentavos": "2424000",
+        "upfrontExcessCentavos": "0",
+        "overallStatus": "compliant"
+      },
+      "derivation": [
+        "PHP 8,000 <= PHP 10,000 ceiling & existing tenant -> covered by 2026 1.0% cap",
+        "maxIncrease = floor(800000 * 100 / 10000) = 8000 centavos (PHP 80.00)",
+        "maxLegalRent = 800000 + 8000 = 808000 centavos (PHP 8,080.00)",
+        "Sec. 7: 1 mo adv (808000) + 2 mo dep (1616000) = 2424000 -> compliant"
+      ]
+    },
+    {
+      "id": "PH-SPOT-02-10000-CEILING",
+      "kind": "boundary",
+      "origin": "official-example",
+      "ruleVersion": "ph-ra9653-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "RA-9653",
+        "NHSB-Res-2024-01",
+        "LAW-SPEC-Case-2"
+      ],
+      "input": {
+        "capYear": "2026",
+        "occupancy": "existing",
+        "unitType": "residential",
+        "currentRent": "10000.00",
+        "proposedRent": "10100.00",
+        "demandedAdvance": "10100.00",
+        "demandedDeposit": "20200.00",
+        "bankInterest": "0.00",
+        "deductions": "0.00"
+      },
+      "expected": {
+        "isAmountCovered": true,
+        "isDepositCovered": true,
+        "isHikeCovered": true,
+        "maxIncreaseCentavos": "10000",
+        "maxLegalRentCentavos": "1010000",
+        "rentExcessCentavos": "0",
+        "isRentCompliant": true,
+        "overallStatus": "compliant"
+      },
+      "derivation": [
+        "Exact statutory ceiling PHP 10,000.00 is inclusive (<= PHP 10,000)",
+        "maxIncrease = floor(1000000 * 100 / 10000) = 10000 centavos (PHP 100.00)",
+        "maxLegalRent = 1010000 centavos (PHP 10,100.00)"
+      ]
+    },
+    {
+      "id": "PH-SPOT-03-10001-EXEMPT",
+      "kind": "boundary",
+      "origin": "official-example",
+      "ruleVersion": "ph-ra9653-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "RA-9653",
+        "NHSB-Res-2024-01",
+        "LAW-SPEC-Case-3"
+      ],
+      "input": {
+        "capYear": "2026",
+        "occupancy": "existing",
+        "unitType": "residential",
+        "currentRent": "10001.00",
+        "proposedRent": "11000.00",
+        "demandedAdvance": "22000.00",
+        "demandedDeposit": "22000.00",
+        "bankInterest": "0.00",
+        "deductions": "0.00"
+      },
+      "expected": {
+        "isAmountCovered": false,
+        "isDepositCovered": false,
+        "isHikeCovered": false,
+        "maxIncreaseCentavos": "0",
+        "rentExcessCentavos": "0",
+        "upfrontExcessCentavos": "0",
+        "isRentCompliant": true,
+        "isUpfrontCompliant": true,
+        "overallStatus": "exempt"
+      },
+      "derivation": [
+        "PHP 10,001.00 > PHP 10,000.00 ceiling -> exempt from RA 9653 rent hike and Sec. 7 deposit caps",
+        "overallStatus = exempt"
+      ]
+    },
+    {
+      "id": "PH-SPOT-04-5000-SAME",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "ph-ra9653-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "RA-9653",
+        "NHSB-Res-2024-01",
+        "LAW-SPEC-Case-4"
+      ],
+      "input": {
+        "capYear": "2026",
+        "occupancy": "existing",
+        "unitType": "residential",
+        "currentRent": "5000.00",
+        "proposedRent": "5050.00",
+        "demandedAdvance": "5050.00",
+        "demandedDeposit": "10100.00",
+        "bankInterest": "0.00",
+        "deductions": "0.00"
+      },
+      "expected": {
+        "isHikeCovered": true,
+        "maxIncreaseCentavos": "5000",
+        "maxLegalRentCentavos": "505000",
+        "rentExcessCentavos": "0",
+        "isRentCompliant": true,
+        "overallStatus": "compliant"
+      },
+      "derivation": [
+        "PHP 5,000.00 <= PHP 10,000.00 -> 2026 cap 1.0%",
+        "maxIncrease = floor(500000 * 100 / 10000) = 5000 centavos (PHP 50.00)",
+        "maxLegalRent = 505000 centavos (PHP 5,050.00)"
+      ]
+    },
+    {
+      "id": "PH-SPOT-05-8000-NEW-TENANT",
+      "kind": "boundary",
+      "origin": "official-example",
+      "ruleVersion": "ph-ra9653-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "RA-9653",
+        "PNA-NHSB",
+        "LAW-SPEC-Case-5"
+      ],
+      "input": {
+        "capYear": "2026",
+        "occupancy": "new_tenant",
+        "unitType": "residential",
+        "currentRent": "8000.00",
+        "proposedRent": "9500.00",
+        "demandedAdvance": "9500.00",
+        "demandedDeposit": "19000.00",
+        "bankInterest": "0.00",
+        "deductions": "0.00"
+      },
+      "expected": {
+        "isAmountCovered": true,
+        "isDepositCovered": true,
+        "isHikeCovered": false,
+        "isRentCompliant": true,
+        "maxAdvanceCentavos": "950000",
+        "maxDepositCentavos": "1900000",
+        "upfrontExcessCentavos": "0",
+        "overallStatus": "compliant"
+      },
+      "derivation": [
+        "Vacant unit leased to new tenant: exempt from annual % rent hike cap (isHikeCovered=false, isRentCompliant=true)",
+        "Rent <= PHP 10,000 still triggers Sec. 7 1+2 deposit cap based on proposed rent PHP 9,500",
+        "1 mo adv = 950000, 2 mo dep = 1900000 -> compliant"
+      ]
+    },
+    {
+      "id": "PH-2025-10000-CAP",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ph-ra9653-2025",
+      "evaluationDate": "2025-06-01",
+      "sourceRefs": [
+        "NHSB-Res-2024-01"
+      ],
+      "input": {
+        "capYear": "2025",
+        "occupancy": "existing",
+        "unitType": "residential",
+        "currentRent": "10000.00",
+        "proposedRent": "10230.00",
+        "demandedAdvance": "10230.00",
+        "demandedDeposit": "20460.00",
+        "bankInterest": "0.00",
+        "deductions": "0.00"
+      },
+      "expected": {
+        "capBps": "230",
+        "maxIncreaseCentavos": "23000",
+        "maxLegalRentCentavos": "1023000",
+        "rentExcessCentavos": "0",
+        "isRentCompliant": true,
+        "isUpfrontCompliant": true,
+        "overallStatus": "compliant"
+      },
+      "derivation": [
+        "2025 NHSB cap = 2.3% (230 bps)",
+        "maxIncrease = floor(1000000 * 230 / 10000) = 23000 centavos (PHP 230.00)",
+        "maxLegalRent = 1023000 centavos (PHP 10,230.00)"
+      ]
+    },
+    {
+      "id": "PH-2025-8503-FLOOR",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ph-ra9653-2025",
+      "evaluationDate": "2025-06-01",
+      "sourceRefs": [
+        "NHSB-Res-2024-01"
+      ],
+      "input": {
+        "capYear": "2025",
+        "occupancy": "existing",
+        "unitType": "residential",
+        "currentRent": "8503.00",
+        "proposedRent": "8698.57",
+        "demandedAdvance": "8698.56",
+        "demandedDeposit": "17397.12",
+        "bankInterest": "0.00",
+        "deductions": "0.00"
+      },
+      "expected": {
+        "maxIncreaseCentavos": "19556",
+        "maxLegalRentCentavos": "869856",
+        "rentExcessCentavos": "1",
+        "annualRentExcessCentavos": "12",
+        "isRentCompliant": false,
+        "overallStatus": "violation"
+      },
+      "derivation": [
+        "850300 * 230 / 10000 = 19556.9 centavos",
+        "Floor guarantees actual increase <= 2.30000% (19556 / 850300 = 2.29989% vs 19557 / 850300 = 2.30001% illegal)",
+        "Proposed 869857 exceeds 869856 by 1 centavo/mo (12 centavos/yr)"
+      ]
+    },
+    {
+      "id": "PH-SAMPLE-VIOLATION-8500",
+      "kind": "historical-regression",
+      "origin": "historical-regression",
+      "ruleVersion": "ph-ra9653-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "ph-rent-control/tools/verify.mjs"
+      ],
+      "input": {
+        "capYear": "2026",
+        "occupancy": "existing",
+        "unitType": "residential",
+        "currentRent": "8500.00",
+        "proposedRent": "8800.00",
+        "demandedAdvance": "17000.00",
+        "demandedDeposit": "17000.00",
+        "bankInterest": "0.00",
+        "deductions": "0.00"
+      },
+      "expected": {
+        "maxIncreaseCentavos": "8500",
+        "maxLegalRentCentavos": "858500",
+        "rentExcessCentavos": "21500",
+        "annualRentExcessCentavos": "258000",
+        "maxAdvanceCentavos": "858500",
+        "maxDepositCentavos": "1717000",
+        "maxUpfrontCentavos": "2575500",
+        "advanceExcessCentavos": "841500",
+        "depositExcessCentavos": "0",
+        "upfrontExcessCentavos": "841500",
+        "upfrontNetDiffCentavos": "824500",
+        "isAdvanceCompliant": false,
+        "isDepositCompliant": true,
+        "overallStatus": "violation"
+      },
+      "derivation": [
+        "maxLegalRent = 850000 + 8500 = 858500; excess = 880000 - 858500 = 21500/mo (258000/yr)",
+        "Deposit basis = min(880000, 858500) = 858500 -> maxAdv 858500, maxDep 1717000",
+        "advanceExcess = 1700000 - 858500 = 841500; depositExcess = 0 (1700000 <= 1717000)",
+        "Independent Sec. 7 overcharge = 841500 (net upfront diff = 824500)"
+      ]
+    },
+    {
+      "id": "PH-SEC7-SPLIT-ADV-2-DEP-0",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ph-ra9653-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "RA-9653-Sec-7"
+      ],
+      "input": {
+        "capYear": "2026",
+        "occupancy": "existing",
+        "unitType": "residential",
+        "currentRent": "8000.00",
+        "proposedRent": "8000.00",
+        "demandedAdvance": "16000.00",
+        "demandedDeposit": "0.00",
+        "bankInterest": "0.00",
+        "deductions": "0.00"
+      },
+      "expected": {
+        "isAdvanceCompliant": false,
+        "isDepositCompliant": true,
+        "isUpfrontCompliant": false,
+        "upfrontExcessCentavos": "800000",
+        "upfrontNetDiffCentavos": "-800000",
+        "overallStatus": "violation"
+      },
+      "derivation": [
+        "RA 9653 Sec. 7 caps advance (1 mo = 8000) and deposit (2 mo = 16000) independently",
+        "2 mo advance + 0 mo deposit has total <= 3 mo, yet advance violates by PHP 8,000 -> violation"
+      ]
+    },
+    {
+      "id": "PH-EXEMPT-COMMERCIAL",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ph-ra9653-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "RA-9653"
+      ],
+      "input": {
+        "capYear": "2026",
+        "occupancy": "existing",
+        "unitType": "commercial_shortterm",
+        "currentRent": "8000.00",
+        "proposedRent": "10000.00",
+        "demandedAdvance": "20000.00",
+        "demandedDeposit": "30000.00",
+        "bankInterest": "0.00",
+        "deductions": "0.00"
+      },
+      "expected": {
+        "isAmountCovered": true,
+        "isUnitTypeCovered": false,
+        "isDepositCovered": false,
+        "isHikeCovered": false,
+        "overallStatus": "exempt"
+      },
+      "derivation": [
+        "Commercial / hotel / motel properties are exempt regardless of monthly rent amount"
+      ]
+    },
+    {
+      "id": "PH-REFUND-2025-365D",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ph-ra9653-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "RA-9653-Sec-7"
+      ],
+      "input": {
+        "capYear": "2026",
+        "occupancy": "existing",
+        "unitType": "residential",
+        "currentRent": "8000.00",
+        "proposedRent": "8000.00",
+        "demandedAdvance": "8000.00",
+        "demandedDeposit": "16000.00",
+        "bankInterest": "125.50",
+        "deductions": "350.00",
+        "leaseStart": "2025-01-01",
+        "leaseEnd": "2026-01-01"
+      },
+      "expected": {
+        "grossDepositPoolCentavos": "1612550",
+        "netRefundCentavos": "1577550",
+        "deductionShortfallCentavos": "0",
+        "leaseDays": "365"
+      },
+      "derivation": [
+        "Gross deposit pool = 16000.00 + 125.50 = 16125.50",
+        "Net refund = 16125.50 - 350.00 = 15775.50 (1577550 centavos)",
+        "UTC non-leap span 2025-01-01 to 2026-01-01 = 365 days"
+      ]
+    },
+    {
+      "id": "PH-REFUND-2024-LEAP-29D",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ph-ra9653-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "RA-9653-Sec-7"
+      ],
+      "input": {
+        "capYear": "2026",
+        "occupancy": "existing",
+        "unitType": "residential",
+        "currentRent": "8000.00",
+        "proposedRent": "8000.00",
+        "demandedAdvance": "8000.00",
+        "demandedDeposit": "16000.00",
+        "bankInterest": "0.00",
+        "deductions": "0.00",
+        "leaseStart": "2024-02-01",
+        "leaseEnd": "2024-03-01"
+      },
+      "expected": {
+        "leaseDays": "29"
+      },
+      "derivation": [
+        "2024 is a leap year; Feb 1 to Mar 1 spans exactly 29 UTC days"
+      ]
+    },
+    {
+      "id": "PH-REFUND-SHORTFALL",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ph-ra9653-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "RA-9653-Sec-7"
+      ],
+      "input": {
+        "capYear": "2026",
+        "occupancy": "existing",
+        "unitType": "residential",
+        "currentRent": "8000.00",
+        "proposedRent": "8000.00",
+        "demandedAdvance": "8000.00",
+        "demandedDeposit": "10000.00",
+        "bankInterest": "50.00",
+        "deductions": "12000.00"
+      },
+      "expected": {
+        "grossDepositPoolCentavos": "1005000",
+        "netRefundCentavos": "0",
+        "deductionShortfallCentavos": "195000"
+      },
+      "derivation": [
+        "Gross pool = 10050.00; deductions = 12000.00 -> net refund clamped to 0, shortfall = 1950.00"
+      ]
+    },
+    {
+      "id": "PH-INCOMPLETE-ZERO-RENT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ph-ra9653-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "RA-9653"
+      ],
+      "input": {
+        "capYear": "2026",
+        "occupancy": "existing",
+        "unitType": "residential",
+        "currentRent": "0.00",
+        "proposedRent": "0.00",
+        "demandedAdvance": "0.00",
+        "demandedDeposit": "0.00",
+        "bankInterest": "0.00",
+        "deductions": "0.00"
+      },
+      "expected": {
+        "hasValidCurrent": false,
+        "isAmountCovered": false,
+        "isDepositCovered": false,
+        "isHikeCovered": false,
+        "overallStatus": "incomplete"
+      },
+      "derivation": [
+        "Current monthly rent = 0 -> input required (overallStatus = incomplete)"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "PH-RENT-AMOUNT-001: Non-negative PHP with up to 2 decimals, comma grouping, full-width digits, ceiling PHP 1,000,000.00",
+      "digits": 2,
+      "decimal": ".",
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "max": "100000000",
+      "grouped": [
+        "8,500.00",
+        850000
+      ],
+      "extra": [
+        [
+          "10,000.01",
+          1000001
+        ],
+        [
+          "1,23",
+          null
+        ],
+        [
+          "８５００",
+          850000
+        ],
+        [
+          "-500",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ],
+        [
+          "9007199254740992",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "currentRentField": {
+        "basis": "PH-RENT-FIELD-001: Invalid current monthly rent retracts legal rent cap and recovers cleanly",
+        "field": "currentRent",
+        "outputId": "maxLegalRentCentavos",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "8500.00",
+          858500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "1,2,3",
+            null
+          ],
+          [
+            "8500.123",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "8000.00",
+            808000
+          ]
+        ]
+      },
+      "advanceField": {
+        "basis": "PH-RENT-FIELD-002: Invalid advance rent retracts upfront overcharge and recovers cleanly",
+        "field": "demandedAdvance",
+        "outputId": "advanceExcessCentavos",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "17000.00",
+          841500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-50",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "8585.00",
+            0
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "ceilingThresholdBoundary": {
+        "basis": "PH-RENT-BOUNDARY-10000: RA 9653 PHP 10,000.00 monthly ceiling (centavo precision)",
+        "field": "currentRent",
+        "outputId": "isAmountCovered",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "9999.99",
+          true
+        ],
+        "at": [
+          "10000.00",
+          true
+        ],
+        "after": [
+          "10000.01",
+          false
+        ]
+      },
+      "hikeExcessBoundary2026": {
+        "basis": "PH-RENT-BOUNDARY-HIKE-2026: Proposed rent around PHP 8,585.00 (2026 1.0% cap on PHP 8,500)",
+        "field": "proposedRent",
+        "outputId": "rentExcessCentavos",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "8584.99",
+          0
+        ],
+        "at": [
+          "8585.00",
+          0
+        ],
+        "after": [
+          "8585.01",
+          1
+        ]
+      },
+      "lawWindowBoundary": {
+        "basis": "PH-RENT-BOUNDARY-WINDOW: 2026-12-31 stays inside ph-ra9653-2026; 2027-01-01 refuses silent stale-year fallback",
+        "field": "currentRent",
+        "outputId": "maxLegalRentCentavos",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          {
+            "evaluationDate": "2026-12-30"
+          },
+          858500
+        ],
+        "at": [
+          {
+            "evaluationDate": "2026-12-31"
+          },
+          858500
+        ],
+        "after": [
+          {
+            "evaluationDate": "2027-01-01"
+          },
+          null
+        ]
+      }
+    }
+  }
+}

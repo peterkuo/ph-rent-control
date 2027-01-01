@@ -1,6 +1,6 @@
 # ph-rent-control 專案知識庫
 
-> 最後壓縮日期：2026-12-27
+> 最後壓縮日期：2027-01-01
 > 本檔為 `ph-rent-control` 專案專屬知識（純標準 Markdown、隨專案 Git 保存，換任何 AI 皆可無痛接手；壓縮後建議 ≤ 150 行，不抄錄全域共通規範）。完整規則見 `../webapp-kit/docs/KNOWLEDGE.md`。
 
 ## ⚠️ 待裁決衝突／待確認是否過時
@@ -38,4 +38,5 @@
 
 ## 📥 第四層：近期討論收件區（待壓縮）
 
-（目前無）
+- 2027-01-01｜完成 A 軌 `calculator-kit` 同位取代（`v002`）：`calc.js` 轉為呼叫 `calc-kit.js` + `calc-descriptor.js` 的單引擎薄殼，保留既有 `ph-rent-control.state.v1` 儲存鍵、`FLOOR` 捨去保護與 `reviewDue: '2027-01-01'`（不因換代順延，當日黃條正常觸發）。
+- 2027-01-01｜**踩坑備忘（跨工具細微口徑）**：`calculator-kit` 內建 `checkLawReviewDue` 使用 `today > reviewDue`（`2027-01-01` 回傳 `false`），但本案既定 `verify.mjs` 要求 `today >= reviewDue`（`2027-01-01` 回傳 `true`），故 `calc.js` 薄殼保留 `>=`；另 `toCentavos` 使用 `parseStrictInputNumber` 不設 `max` 再手動鉗制於 `MAX_PHP_CENTAVOS`（₱1,000,000），避免輸入超高合法月租時誤退回「Enter Rent」而非「Exempt」。

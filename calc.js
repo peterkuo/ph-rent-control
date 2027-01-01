@@ -1,16 +1,29 @@
 'use strict';
 
-// Philippines Rent Control Act (RA 9653, extended through Dec 31, 2027 by RA 11571)
-// and NHSB Resolution No. 2024-01 (2025: 2.3% cap; 2026: 1.0% cap for covered units <= PHP 10,000/mo).
-// All monetary calculations use integer centavos (1 PHP = 100 centavos) for exact arithmetic.
+// Single-engine calc.js backed by calculator-kit (calc-kit.js + calc-descriptor.js).
+// Source of truth: tools/calculator-kit/descriptor.json (RA 9653 & NHSB Res. No. 2024-01).
+// All monetary calculations run on exact BigInt integer centavos (1 PHP = 100 centavos).
+
+const _CK = (typeof module !== 'undefined' && module.exports)
+  ? require('./calc-kit.js')
+  : globalThis.CalculatorKit;
+const _DESC = (typeof module !== 'undefined' && module.exports)
+  ? require('./calc-descriptor.js')
+  : globalThis.CalculatorDescriptor;
+
+if (!_CK || !_DESC) {
+  throw new Error('ph-rent-control: calc-kit.js and calc-descriptor.js must be loaded before calc.js');
+}
+
+const _ENGINE = _CK.createCalculatorEngine(_DESC);
 
 const LAW_META = Object.freeze({
-  region: 'PH',
-  taxYear: '2025-2026',
-  effectiveFrom: '2025-01-01',
-  reviewDue: '2027-01-01',
-  authority: 'DHSUD / NHSB (RA 9653, NHSB Res. No. 2024-01)',
-  officialUrl: 'https://dhsud.gov.ph/'
+  region: _DESC.LAW_META.region,
+  taxYear: _DESC.LAW_META.taxYear,
+  effectiveFrom: _DESC.LAW_META.effectiveFrom,
+  reviewDue: _DESC.LAW_META.reviewDue,
+  authority: _DESC.LAW_META.authority,
+  officialUrl: _DESC.LAW_META.officialUrl
 });
 
 const CAP_THRESHOLD_CENTAVOS = 1_000_000; // PHP 10,000.00 / month
@@ -28,10 +41,20 @@ const OCCUPANCY_TYPES = new Set(['existing', 'new_tenant']);
 
 function toCentavos(val, fallback = 0) {
   if (val === '' || val === null || val === undefined) return fallback;
-  const cleaned = typeof val === 'string' ? val.replaceAll(',', '').trim() : val;
-  const n = Number(cleaned);
-  if (!Number.isFinite(n)) return fallback;
-  return Math.min(MAX_PHP_CENTAVOS, Math.max(0, Math.round(n * 100)));
+  const raw = typeof val === 'number' && Number.isFinite(val) ? String(val) : val;
+  if (typeof raw !== 'string') return fallback;
+  const parsed = _CK.parseStrictInputNumber(raw, {
+    digits: 2,
+    decimal: '.',
+    group: ',',
+    allowGrouping: true,
+    signed: false,
+    min: 0n
+  });
+  if (parsed.status !== 'ok') return fallback;
+  const maxBig = BigInt(MAX_PHP_CENTAVOS);
+  const clamped = parsed.value > maxBig ? maxBig : parsed.value;
+  return _CK.toSafeIntegerOrThrow(clamped);
 }
 
 function clampCentavos(val, fallback = 0) {
@@ -41,22 +64,9 @@ function clampCentavos(val, fallback = 0) {
 }
 
 function parseUtcDate(isoStr) {
-  if (typeof isoStr !== 'string') return null;
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoStr.trim());
-  if (!m) return null;
-  const year = Number(m[1]);
-  const month = Number(m[2]);
-  const day = Number(m[3]);
-  const utcMs = Date.UTC(year, month - 1, day);
-  const check = new Date(utcMs);
-  if (
-    check.getUTCFullYear() !== year ||
-    check.getUTCMonth() !== month - 1 ||
-    check.getUTCDate() !== day
-  ) {
-    return null;
-  }
-  return utcMs;
+  const res = _CK.parseStrictIsoDate(isoStr);
+  if (res.status !== 'ok') return null;
+  return Date.UTC(res.value.year, res.value.month - 1, res.value.day);
 }
 
 function daysBetweenUtc(startIso, endIso) {
@@ -76,8 +86,7 @@ function toUtcIsoDate(dateInput = new Date()) {
 }
 
 function isLawReviewDue(now = new Date()) {
-  const todayIso = toUtcIsoDate(now);
-  const todayMs = parseUtcDate(todayIso);
+  const todayMs = parseUtcDate(toUtcIsoDate(now));
   const dueMs = parseUtcDate(LAW_META.reviewDue);
   if (todayMs === null || dueMs === null) return false;
   return todayMs >= dueMs;
@@ -116,103 +125,82 @@ function normalizeConfig(input = {}) {
   };
 }
 
+function _minorStr(centavos) {
+  return _CK.formatMinorToDecimalString(BigInt(centavos), 2, '.');
+}
+
 function evaluateRentControl(input = {}) {
   const cfg = normalizeConfig(input);
   const cap = CAP_RATES[cfg.capYear];
+  const evaluationDate = cfg.capYear === '2025' ? '2025-06-01' : '2026-06-01';
 
-  const hasValidCurrent = cfg.currentCentavos > 0;
-  const isAmountCovered = hasValidCurrent && cfg.currentCentavos <= CAP_THRESHOLD_CENTAVOS;
-  const isUnitTypeCovered = cfg.unitType !== 'commercial_shortterm';
-  const isDepositCovered = isAmountCovered && isUnitTypeCovered;
-  const isHikeCovered = isDepositCovered && cfg.occupancy === 'existing';
+  const res = _ENGINE.evaluate({
+    capYear: cfg.capYear,
+    occupancy: cfg.occupancy,
+    unitType: cfg.unitType,
+    currentRent: _minorStr(cfg.currentCentavos),
+    proposedRent: _minorStr(cfg.proposedCentavos),
+    demandedAdvance: _minorStr(cfg.demandedAdvanceCentavos),
+    demandedDeposit: _minorStr(cfg.demandedDepositCentavos),
+    bankInterest: _minorStr(cfg.bankInterestCentavos),
+    deductions: _minorStr(cfg.deductionsCentavos),
+    leaseStart: cfg.leaseStart,
+    leaseEnd: cfg.leaseEnd,
+    tenantName: cfg.tenantName,
+    landlordName: cfg.landlordName,
+    unitAddress: cfg.unitAddress
+  }, { evaluationDate });
 
-  // Cap increase strictly floored to centavos so legal cap percentage is never exceeded.
-  const maxIncreaseCentavos = isHikeCovered
-    ? Math.floor((cfg.currentCentavos * cap.bps) / 10_000)
-    : 0;
-  const maxLegalRentCentavos = isHikeCovered
-    ? cfg.currentCentavos + maxIncreaseCentavos
-    : cfg.proposedCentavos;
+  if (!res || !res.actionsAllowed || !res.snapshot) {
+    throw new Error(`ph-rent-control calculation failed: ${res?.reason || 'unknown-error'}`);
+  }
 
-  const actualIncreaseCentavos = cfg.proposedCentavos - cfg.currentCentavos;
+  const o = res.snapshot.outputs;
+  const toInt = v => _CK.toSafeIntegerOrThrow(v);
+  const actualIncreaseCentavos = toInt(o.actualIncreaseCentavos);
   const actualIncreasePct = cfg.currentCentavos > 0
     ? (actualIncreaseCentavos / cfg.currentCentavos) * 100
     : 0;
 
-  const rentExcessCentavos = isHikeCovered
-    ? Math.max(0, cfg.proposedCentavos - maxLegalRentCentavos)
-    : 0;
-  const annualRentExcessCentavos = rentExcessCentavos * 12;
-  const isRentCompliant = !isHikeCovered || cfg.proposedCentavos <= maxLegalRentCentavos;
-
-  // Deposit & advance check applies to covered residential units (RA 9653 Sec. 7).
-  // Basis is legal monthly rent (or current/proposed when new tenant / exempt from hike cap).
-  const depositBasisCentavos = isHikeCovered
-    ? Math.min(cfg.proposedCentavos > 0 ? cfg.proposedCentavos : cfg.currentCentavos, maxLegalRentCentavos)
-    : (cfg.proposedCentavos > 0 ? cfg.proposedCentavos : cfg.currentCentavos);
-
-  const maxAdvanceCentavos = isDepositCovered ? depositBasisCentavos * MAX_ADVANCE_MONTHS : cfg.demandedAdvanceCentavos;
-  const maxDepositCentavos = isDepositCovered ? depositBasisCentavos * MAX_DEPOSIT_MONTHS : cfg.demandedDepositCentavos;
-  const maxUpfrontCentavos = maxAdvanceCentavos + maxDepositCentavos;
-
-  const demandedUpfrontCentavos = cfg.demandedAdvanceCentavos + cfg.demandedDepositCentavos;
-  const advanceExcessCentavos = isDepositCovered ? Math.max(0, cfg.demandedAdvanceCentavos - maxAdvanceCentavos) : 0;
-  const depositExcessCentavos = isDepositCovered ? Math.max(0, cfg.demandedDepositCentavos - maxDepositCentavos) : 0;
-  // RA 9653 Sec. 7 caps advance (1 mo) and security deposit (2 mo) independently.
-  const upfrontExcessCentavos = isDepositCovered ? (advanceExcessCentavos + depositExcessCentavos) : 0;
-  const upfrontNetDiffCentavos = isDepositCovered ? (demandedUpfrontCentavos - maxUpfrontCentavos) : 0;
-
-  const isAdvanceCompliant = !isDepositCovered || cfg.demandedAdvanceCentavos <= maxAdvanceCentavos;
-  const isDepositCompliant = !isDepositCovered || cfg.demandedDepositCentavos <= maxDepositCentavos;
-  const isUpfrontCompliant = isAdvanceCompliant && isDepositCompliant;
-
-  // Move-out security deposit refund computation
-  const grossDepositPoolCentavos = cfg.demandedDepositCentavos + cfg.bankInterestCentavos;
-  const netRefundCentavos = Math.max(0, grossDepositPoolCentavos - cfg.deductionsCentavos);
-  const deductionShortfallCentavos = Math.max(0, cfg.deductionsCentavos - grossDepositPoolCentavos);
-  const leaseDays = (cfg.leaseStart && cfg.leaseEnd) ? daysBetweenUtc(cfg.leaseStart, cfg.leaseEnd) : null;
-
-  let overallStatus = 'compliant';
-  if (!hasValidCurrent) {
-    overallStatus = 'incomplete';
-  } else if (!isDepositCovered) {
-    overallStatus = 'exempt';
-  } else if (!isRentCompliant || !isUpfrontCompliant) {
-    overallStatus = 'violation';
+  let leaseDays = null;
+  if (o.leaseDays !== null && o.leaseDays !== undefined) {
+    leaseDays = toInt(o.leaseDays);
+  } else if (cfg.leaseStart && cfg.leaseEnd && cfg.leaseStart === cfg.leaseEnd) {
+    leaseDays = 0;
   }
 
   return {
     config: cfg,
     cap,
-    hasValidCurrent,
-    isAmountCovered,
-    isUnitTypeCovered,
-    isDepositCovered,
-    isHikeCovered,
-    maxIncreaseCentavos,
-    maxLegalRentCentavos,
+    hasValidCurrent: Boolean(o.hasValidCurrent),
+    isAmountCovered: Boolean(o.isAmountCovered),
+    isUnitTypeCovered: Boolean(o.isUnitTypeCovered),
+    isDepositCovered: Boolean(o.isDepositCovered),
+    isHikeCovered: Boolean(o.isHikeCovered),
+    maxIncreaseCentavos: toInt(o.maxIncreaseCentavos),
+    maxLegalRentCentavos: toInt(o.maxLegalRentCentavos),
     actualIncreaseCentavos,
     actualIncreasePct,
-    rentExcessCentavos,
-    annualRentExcessCentavos,
-    isRentCompliant,
-    depositBasisCentavos,
-    maxAdvanceCentavos,
-    maxDepositCentavos,
-    maxUpfrontCentavos,
-    demandedUpfrontCentavos,
-    advanceExcessCentavos,
-    depositExcessCentavos,
-    upfrontExcessCentavos,
-    upfrontNetDiffCentavos,
-    isAdvanceCompliant,
-    isDepositCompliant,
-    isUpfrontCompliant,
-    grossDepositPoolCentavos,
-    netRefundCentavos,
-    deductionShortfallCentavos,
+    rentExcessCentavos: toInt(o.rentExcessCentavos),
+    annualRentExcessCentavos: toInt(o.annualRentExcessCentavos),
+    isRentCompliant: Boolean(o.isRentCompliant),
+    depositBasisCentavos: toInt(o.depositBasisCentavos),
+    maxAdvanceCentavos: toInt(o.maxAdvanceCentavos),
+    maxDepositCentavos: toInt(o.maxDepositCentavos),
+    maxUpfrontCentavos: toInt(o.maxUpfrontCentavos),
+    demandedUpfrontCentavos: toInt(o.demandedUpfrontCentavos),
+    advanceExcessCentavos: toInt(o.advanceExcessCentavos),
+    depositExcessCentavos: toInt(o.depositExcessCentavos),
+    upfrontExcessCentavos: toInt(o.upfrontExcessCentavos),
+    upfrontNetDiffCentavos: toInt(o.upfrontNetDiffCentavos),
+    isAdvanceCompliant: Boolean(o.isAdvanceCompliant),
+    isDepositCompliant: Boolean(o.isDepositCompliant),
+    isUpfrontCompliant: Boolean(o.isUpfrontCompliant),
+    grossDepositPoolCentavos: toInt(o.grossDepositPoolCentavos),
+    netRefundCentavos: toInt(o.netRefundCentavos),
+    deductionShortfallCentavos: toInt(o.deductionShortfallCentavos),
     leaseDays,
-    overallStatus
+    overallStatus: String(o.overallStatus)
   };
 }
 
